@@ -13,6 +13,7 @@ const navigation = [
   { to: "/vlm", key: "nav.vlm" },
   { to: "/jeoloji", key: "nav.geology" },
   { to: "/lab", key: "nav.lab" },
+  { to: "/vr-geotime", key: "nav.vrGeotime" },
   { to: "/hakkinda", key: "nav.about" },
   { to: "/iletisim", key: "nav.contact" },
 ];

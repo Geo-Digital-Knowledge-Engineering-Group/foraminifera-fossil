@@ -10,7 +10,8 @@ const columns = [
     links: [
       { to: "/", tr: "Ana Sayfa", en: "Home" },
       { to: "/haberler", tr: "Haberler ve Etkinlikler", en: "News & Events" },
-      { to: "/lab", tr: "3D Laboratuvar", en: "3D Lab" },
+      { to: "/lab", tr: "3D Museum", en: "3D Museum" },
+      { to: "/vr-geotime", tr: "VR GeoTime", en: "VR GeoTime" },
       { to: "/arama", tr: "Sitede ara", en: "Search the site" },
     ],
   },

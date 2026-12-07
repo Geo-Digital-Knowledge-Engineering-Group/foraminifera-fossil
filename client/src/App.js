@@ -14,6 +14,7 @@ import Vlm from "./pages/Vlm";
 // -jr Loaded on demand: the lab brings three.js (~600 KB), which no other
 // page needs.
 const Lab = lazy(() => import("./pages/Lab"));
+const VRGeoTime = lazy(() => import("./pages/VRGeoTime"));
 const News = lazy(() => import("./pages/News"));
 const Search = lazy(() => import("./pages/Search"));
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -37,6 +38,7 @@ function App() {
                   <Route path="/hakkinda" element={<About />} />
                   <Route path="/jeoloji" element={<Geology />} />
                   <Route path="/lab" element={<Lab />} />
+                  <Route path="/vr-geotime" element={<VRGeoTime />} />
                   <Route path="/iletisim" element={<Contact />} />
                   <Route path="/haberler/:slug?" element={<News />} />
                   <Route path="/news" element={<News />} />
