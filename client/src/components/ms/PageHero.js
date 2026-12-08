@@ -6,14 +6,13 @@
  *   title="Page title"
  *   text="One or two sentences."
  *   tone="gray" | "light" | "brand" | "dark"
- *   backdrop="strata" | "outcrop" | "spiral" | "thinsection" | "network" | "survey" | "seismic" | "heritage"
+ *   compact={false}
  *   image={src} imageAlt="" imageFit="cover" | "contain" | "cutout"
  *   highlights={["Tag 1", "Tag 2"]}
  *   mediaTag="Caption"
  *   actions={<Link className="ms-btn" to="/x">Go</Link>}
  * />
  */
-import HeroBackdrop from "./HeroBackdrop";
 import TypewriterText from "./TypewriterText";
 
 export default function PageHero({
@@ -21,7 +20,7 @@ export default function PageHero({
   title,
   text,
   tone = "gray",
-  backdrop = "strata",
+  compact = false,
   image,
   imageAlt = "",
   imagePosition,
@@ -34,9 +33,8 @@ export default function PageHero({
 }) {
   const classes = ["ms-page-hero"];
   if (tone !== "gray") classes.push(`ms-page-hero--${tone}`);
+  if (compact) classes.push("ms-page-hero--compact");
   if (image) classes.push("ms-page-hero--media");
-  const showBackdrop = tone === "gray" || tone === "light";
-  if (showBackdrop) classes.push("has-hero-backdrop");
 
   const mediaClasses = ["ms-page-hero-media"];
   if (imageFit === "contain") mediaClasses.push("ms-page-hero-media--contain");
@@ -44,7 +42,6 @@ export default function PageHero({
 
   return (
     <header className={classes.join(" ")}>
-      {showBackdrop && <HeroBackdrop variant={backdrop} />}
       <div className="ms-container ms-page-hero-inner">
         <div className="ms-page-hero-copy">
           {eyebrow && (

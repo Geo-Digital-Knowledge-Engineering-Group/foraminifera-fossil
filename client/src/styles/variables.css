@@ -58,19 +58,6 @@
   --ms-danger-border: #eeacb2;
   --ms-info-bg: #ebf3fc;
 
-  /* Hero backdrop geometric plate palette */
-  --bd-blue: #0067b8;
-  --bd-azure: #0078d4;
-  --bd-sky: #9cd8f4;
-  --bd-tint: #cfe4f4;
-  --bd-soft: #edf5fb;
-  --bd-navy: #172b3a;
-  --bd-slate: #213b4d;
-  --bd-sage: #5f8f7b;
-  --bd-sage-soft: #dcebe4;
-  --bd-sep: #ffffff;
-  --bd-grid: rgb(0 103 184 / 4.5%);
-
   --font-base: "Segoe UI", Arial, sans-serif;
   --font-display: var(--font-base);
   --font-mono: "Cascadia Code", Consolas, monospace;
@@ -177,18 +164,6 @@
   --ms-danger-bg: rgb(209 52 56 / 24%);
   --ms-danger-border: rgb(255 138 147 / 40%);
   --ms-info-bg: rgb(59 150 232 / 16%);
-
-  --bd-blue: #4ba8f8;
-  --bd-azure: #2f8de4;
-  --bd-sky: #1e4b72;
-  --bd-tint: #183654;
-  --bd-soft: #132538;
-  --bd-navy: #8ec8f8;
-  --bd-slate: #7496b4;
-  --bd-sage: #52a386;
-  --bd-sage-soft: #16322c;
-  --bd-sep: #0d141c;
-  --bd-grid: rgb(116 191 255 / 6%);
 
   --shadow-2: 0 1px 3px rgb(0 0 0 / 35%), 0 2px 6px rgb(0 0 0 / 28%);
   --shadow-4: 0 4px 12px rgb(0 0 0 / 42%);

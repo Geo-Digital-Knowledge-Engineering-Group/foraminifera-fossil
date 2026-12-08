@@ -298,7 +298,6 @@ function Geology() {
             : "The current ontology focuses on the Paleocene and Eocene periods, representing key evolutionary radiation stages, depositional depths, and fossil environment records for larger benthic foraminifera."
         }
         tone="gray"
-        backdrop="outcrop"
         image={heroImg}
         imageAlt="Midas Monument and Geological Landscape"
         imagePosition="center 30%"

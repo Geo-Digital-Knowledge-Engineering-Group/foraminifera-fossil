@@ -67,23 +67,33 @@ function Fossils() {
   const { lang, t } = useLanguage();
 
   return (
-    <main id="fossils" className="ms-fossils-page" lang={lang}>
+    <main id="fossils" className={`ms-fossils-page${mode ? " is-active-mode" : ""}`} lang={lang}>
       <PageHero
         eyebrow={lang === "tr" ? "Paleontolojik Tanı ve Karar Destek" : "Paleontological Diagnosis & Decision Support"}
         title={t("fossils.title")}
-        text={t("fossils.desc")}
+        text={mode === null ? t("fossils.desc") : undefined}
         tone="gray"
-        backdrop="spiral"
-        image={foram1}
+        compact
+        image={mode === null ? foram1 : undefined}
         imageFit="cutout"
         imageAlt={lang === "tr" ? "Foraminifera morfolojisi" : "Foraminifera morphology"}
       />
 
       <section className="ms-section ms-fossils-section">
         <div className="ms-container">
-          {mode === null   && <ModeSelector onSelect={setMode} />}
-          {mode === "wizard"  && <WizardMode  onBack={() => setMode(null)} />}
-          {mode === "scoring" && <ScoringMode onBack={() => setMode(null)} />}
+          {mode === null && <ModeSelector onSelect={setMode} />}
+          {mode === "wizard" && (
+            <WizardMode
+              onBack={() => setMode(null)}
+              onSwitchMode={() => setMode("scoring")}
+            />
+          )}
+          {mode === "scoring" && (
+            <ScoringMode
+              onBack={() => setMode(null)}
+              onSwitchMode={() => setMode("wizard")}
+            />
+          )}
         </div>
       </section>
     </main>
@@ -132,7 +142,7 @@ function ModeSelector({ onSelect }) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // WIZARD MODE — step-by-step decision tree
 // ═══════════════════════════════════════════════════════════════════════════════
-function WizardMode({ onBack }) {
+function WizardMode({ onBack, onSwitchMode }) {
   // Stack of {nodeType, node} — history of visited nodes
   const [stack, setStack] = useState([]); // previous states
   const [current, setCurrent] = useState(null);
@@ -231,26 +241,40 @@ function WizardMode({ onBack }) {
 
   return (
     <div className="wizard-layout">
-      <div className="wizard-progress" aria-label={lang === 'tr' ? "Tanılama ilerlemesi" : "Diagnosis progress"}>
-        <div className="wizard-progress-meta">
-          <span>{lang === 'tr' ? `Adım ${crumbs.length + (result ? 0 : 1)}` : `Step ${crumbs.length + (result ? 0 : 1)}`}</span>
-          <span>{result ? (lang === 'tr' ? "Tamamlandı" : "Complete") : `${progressPct}%`}</span>
+      <div className="wizard-topbar">
+        <div className="wizard-topbar-row">
+          <div className="wizard-topbar-left">
+            <button className="back-link" onClick={onBack}>{t("btn.back")}</button>
+            <span className="wizard-mode-sep" aria-hidden="true">/</span>
+            <span className="wizard-mode-current">{t("mode.wizard.title")}</span>
+          </div>
+          <div className="wizard-topbar-right">
+            <span className="wizard-step-pill">
+              {lang === 'tr' ? `Adım ${crumbs.length + (result ? 0 : 1)}` : `Step ${crumbs.length + (result ? 0 : 1)}`}
+              {" · "}
+              {result ? (lang === 'tr' ? "Tamamlandı" : "Complete") : `${progressPct}%`}
+            </span>
+            {onSwitchMode && (
+              <button type="button" className="mode-switch-link" onClick={onSwitchMode}>
+                {t("mode.scoring.title")} →
+              </button>
+            )}
+          </div>
         </div>
-        <div className="wizard-progress-track">
+        <div className="wizard-progress-track" aria-label={lang === 'tr' ? "Tanılama ilerlemesi" : "Diagnosis progress"}>
           <div className="wizard-progress-fill" style={{ width: `${progressPct}%` }} />
         </div>
-      </div>
-
-      {/* Breadcrumb bar */}
-      <div className="wizard-breadcrumb">
-        <button className="back-link" onClick={onBack}>{t("btn.back")}</button>
-        {crumbs.map((c, i) => (
-          <span key={i} className="breadcrumb-step">
-            <span className="breadcrumb-sep">›</span>
-            <span className="breadcrumb-q">{c.q.length > 28 ? c.q.slice(0,28)+"…" : c.q}</span>
-            <span className="breadcrumb-a">→ {c.a}</span>
-          </span>
-        ))}
+        {crumbs.length > 0 && (
+          <div className="wizard-breadcrumb-inline">
+            {crumbs.map((c, i) => (
+              <span key={i} className="breadcrumb-step">
+                {i > 0 && <span className="breadcrumb-sep">›</span>}
+                <span className="breadcrumb-q">{c.q.length > 28 ? c.q.slice(0,28)+"…" : c.q}</span>
+                <span className="breadcrumb-a">→ {c.a}</span>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="wizard-body">
@@ -519,7 +543,7 @@ const CHR_LIST = characterDictionary.characters.map(c=>({
   }))
 }));
 
-function ScoringMode({ onBack }) {
+function ScoringMode({ onBack, onSwitchMode }) {
   const [observations, setObservations] = useState({});
   const [scoreResult, setScoreResult]   = useState(null);
   const [loading, setLoading]           = useState(false);
@@ -562,9 +586,20 @@ function ScoringMode({ onBack }) {
 
   return (
     <div className="scoring-layout">
-      <button className="back-link" onClick={onBack} style={{ marginBottom: "12px" }}>
-        {t("btn.back")}
-      </button>
+      <div className="wizard-topbar scoring-topbar">
+        <div className="wizard-topbar-row">
+          <div className="wizard-topbar-left">
+            <button className="back-link" onClick={onBack}>{t("btn.back")}</button>
+            <span className="wizard-mode-sep" aria-hidden="true">/</span>
+            <span className="wizard-mode-current">{t("mode.scoring.title")}</span>
+          </div>
+          {onSwitchMode && (
+            <button type="button" className="mode-switch-link" onClick={onSwitchMode}>
+              {t("mode.wizard.title")} →
+            </button>
+          )}
+        </div>
+      </div>
 
       <div className="scoring-body">
         {/* Left: character selector */}

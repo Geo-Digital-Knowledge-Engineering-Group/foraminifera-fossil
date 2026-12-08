@@ -25,7 +25,8 @@ a.ms-card:hover, .ms-card--interactive:hover { border-color: var(--color-border)
 .ms-page-hero--light { background: var(--color-surface); }
 .ms-page-hero--brand { background: var(--color-primary); }
 .ms-page-hero--dark { background: #171717; }
-.ms-page-hero-inner { min-height: 320px; padding-block: clamp(40px, 5vw, 72px); }
+.ms-page-hero-inner { min-height: 240px; padding-block: clamp(28px, 3.6vw, 48px); }
+.ms-page-hero--compact .ms-page-hero-inner { min-height: 0; padding-block: clamp(18px, 2.2vw, 26px); }
 .ms-page-hero-title { font-weight: 600; line-height: 1.14; }
 .ms-page-hero-highlights { gap: 8px; }
 .ms-page-hero-highlight, .ms-page-hero-highlight + .ms-page-hero-highlight {
@@ -35,7 +36,8 @@ a.ms-card:hover, .ms-card--interactive:hover { border-color: var(--color-border)
   background: transparent;
   font-size: 13px;
 }
-.ms-page-hero-media-frame { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
+.ms-page-hero-media-frame { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-8); }
+.ms-page-hero-media--cutout .ms-page-hero-media-frame { border: 0; box-shadow: none; }
 .ms-page-hero-media-tag { font-size: 12px; }
 .ms-section-header { margin-bottom: 32px; }
 .ms-section--dark, .ms-on-dark {

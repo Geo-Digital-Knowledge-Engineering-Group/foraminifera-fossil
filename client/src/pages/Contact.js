@@ -63,7 +63,6 @@ function Contact() {
             : ["ESOGÜ Geological Eng.", "GeoKnow Research Group", "Erasmus+ STONE"]
         }
         tone="gray"
-        backdrop="survey"
         image={heroContactHall}
         imageAlt={lang === "tr" ? "ESOGÜ jeoloji koleksiyonunu ziyaret eden STONE araştırma ekibi" : "The STONE research team visiting the ESOGÜ geology collection"}
         imagePosition="center center"

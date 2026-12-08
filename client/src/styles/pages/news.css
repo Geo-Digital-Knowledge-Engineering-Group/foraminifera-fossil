@@ -10,7 +10,7 @@
 .ms-news-hero {
   position: relative;
   overflow: hidden;
-  background: var(--color-background);
+  background: var(--color-surface-subtle);
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
@@ -20,8 +20,8 @@
   padding-bottom: 0;
 }
 
-.has-hero-backdrop .stone-photograph--cover {
-  box-shadow: var(--shadow-16);
+.stone-photograph--cover {
+  box-shadow: var(--shadow-8);
 }
 
 .news-page {

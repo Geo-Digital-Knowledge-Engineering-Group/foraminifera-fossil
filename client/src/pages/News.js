@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { eventPhotos, stoneDays, pressSources, projectParticipants } from '../data/news';
-import HeroBackdrop from '../components/ms/HeroBackdrop';
 import Reveal from '../components/ms/Reveal';
 import TypewriterText from '../components/ms/TypewriterText';
 import '../styles/pages/news.css';
@@ -208,8 +207,7 @@ export default function News() {
 
   return (
     <main className="ms-news-shell" lang={lang}>
-      <section className="ms-news-hero has-hero-backdrop">
-        <HeroBackdrop variant="heritage" />
+      <section className="ms-news-hero">
         <div className="news-page ms-news-hero-inner">
           <header className="stone-intro">
             <div className="stone-intro-copy">

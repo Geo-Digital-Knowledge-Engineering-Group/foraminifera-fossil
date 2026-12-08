@@ -25,12 +25,11 @@ function About() {
             : ["7 Pilot Taxa", "30+ Diagnostic Rules", "Open Ontology"]
         }
         tone="gray"
-        backdrop="network"
         image={heroAboutLab}
         imageAlt={lang === "tr" ? "ESOGÜ'de STONE atölyesine katılan araştırmacılar" : "Researchers at the STONE workshop at ESOGÜ"}
         imagePosition="center center"
         actions={
-          <div className="ms-page-hero-actions">
+          <>
             <Link to="/tani" className="ms-btn">
               <span>{lang === "tr" ? "Tanı Sistemini Başlat" : "Start Decision Support"}</span>
               <span aria-hidden="true">→</span>
@@ -38,7 +37,7 @@ function About() {
             <Link to="/jeoloji" className="ms-btn ms-btn--secondary">
               {lang === "tr" ? "Jeolojik Ortamlar" : "Geological Environments"}
             </Link>
-          </div>
+          </>
         }
       />
 

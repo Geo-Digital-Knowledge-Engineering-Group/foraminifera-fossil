@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
-import HeroBackdrop from "../components/ms/HeroBackdrop";
 import TypewriterText from "../components/ms/TypewriterText";
 import { dayTwoPhotos } from "../data/fieldPhotos";
 import workshopPhoto from "../assets/photos/1792745417607.jpg";
@@ -372,8 +371,7 @@ export default function Home() {
         onFocusCapture={() => setHasFocus(true)}
         onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false); }}
       >
-        <div className="ms-home-hero-stage has-hero-backdrop">
-        <HeroBackdrop />
+        <div className="ms-home-hero-stage">
         <div className="ms-container ms-home-banner" role="tabpanel" id={`home-panel-${activeSlide.id}`} aria-labelledby={`home-tab-${activeSlide.id}`}>
             <div className="ms-home-banner-copy" key={activeSlide.id} aria-live={isUserPaused ? "polite" : "off"}>
               <p className="ms-eyebrow ms-home-kicker">{activeSlide.eyebrow[lang]}</p>

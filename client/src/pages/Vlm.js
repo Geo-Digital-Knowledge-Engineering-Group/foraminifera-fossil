@@ -158,7 +158,6 @@ function Vlm() {
         title={t("vlm.title")}
         text={t("vlm.desc")}
         tone="gray"
-        backdrop="thinsection"
         image={microscopeWorkbenchVisual}
         imageAlt={lang === "tr" ? "İnce kesit incelemeye hazırlanan optik mikroskop" : "Optical microscope prepared for thin-section examination"}
         highlights={
@@ -170,7 +169,7 @@ function Vlm() {
         }
         actions={
           !VLM_PUBLIC_ACCESS_ENABLED ? (
-            <div className="ms-page-hero-actions">
+            <>
               <Link to="/iletisim" className="ms-btn">
                 <span>{lang === "tr" ? "Erişim Talep Et" : "Request Access"}</span>
                 <span aria-hidden="true">→</span>
@@ -178,7 +177,7 @@ function Vlm() {
               <Link to="/tani" className="ms-btn ms-btn--secondary">
                 <span>{lang === "tr" ? "Kural Tabanlı Tanıya Geç" : "Switch to Rule-Based Diagnosis"}</span>
               </Link>
-            </div>
+            </>
           ) : (
             <Link to="/tani" className="ms-btn ms-btn--secondary">
               <span>{lang === "tr" ? "Kural Tabanlı Tanıya Geç" : "Switch to Rule-Based Diagnosis"}</span>
