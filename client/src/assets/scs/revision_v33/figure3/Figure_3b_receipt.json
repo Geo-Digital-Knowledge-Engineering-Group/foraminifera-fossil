@@ -1,0 +1,61 @@
+{
+  "panel": "3(b)",
+  "title": "Rhabdammina WoRMS taxonomic validation (AphiaID 112315)",
+  "captureMode": "local",
+  "capturedAt": "2026-12-11T15:22:27.693Z",
+  "appUrl": "http://127.0.0.1:13000",
+  "apiUrl": "http://127.0.0.1:13001",
+  "releaseTag": "v33",
+  "dataSha256": "c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13",
+  "footerVersionText": "GeoKnow v33 · c99ecad0",
+  "screenshot": "Figure_3b_Rhabdammina_WoRMS.png",
+  "clip": {
+    "x": 84,
+    "y": 1324,
+    "width": 1352,
+    "height": 1242
+  },
+  "input": {
+    "endpoint": "/api/taxa/profile",
+    "name": "Rhabdammina"
+  },
+  "response": {
+    "success": true,
+    "query": {
+      "scientificName": "Rhabdammina",
+      "normalizedName": "rhabdammina"
+    },
+    "taxonomy": {
+      "order": "Astrorhizida",
+      "superfamily": "Astrorhizoidea",
+      "family": "Rhabdamminidae",
+      "genus": "Rhabdammina",
+      "rank": "Genus",
+      "status": "accepted",
+      "aphiaId": 112315,
+      "acceptedName": null,
+      "acceptedAphiaId": null,
+      "valid_name": "Rhabdammina",
+      "valid_AphiaID": 112315,
+      "source": "WoRMS",
+      "sourceUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=112315"
+    },
+    "wormsEnvironment": {
+      "marine": true,
+      "brackishWater": false,
+      "freshwater": false,
+      "terrestrial": false,
+      "extinct": false,
+      "functionalGroups": [
+        "benthos",
+        "benthos > meiobenthos"
+      ]
+    },
+    "localProfiles": [],
+    "availability": {
+      "worms": "live",
+      "local": false
+    },
+    "warnings": []
+  }
+}

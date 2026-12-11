@@ -1,0 +1,166 @@
+{
+  "panel": "3(a)",
+  "title": "Five-answer step-by-step decision-tree walk to Rhabdammina with rule cards",
+  "captureMode": "local",
+  "capturedAt": "2026-12-11T15:22:26.854Z",
+  "appUrl": "http://127.0.0.1:13000",
+  "apiUrl": "http://127.0.0.1:13001",
+  "releaseTag": "v33",
+  "dataSha256": "c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13",
+  "footerVersionText": "GeoKnow v33 · c99ecad0",
+  "screenshot": "Figure_3a_Rhabdammina_Wizard.png",
+  "clip": {
+    "x": 84,
+    "y": 253,
+    "width": 1352,
+    "height": 1935
+  },
+  "breadcrumbs": [
+    "→ Agglutinated",
+    "→ No",
+    "→ Elongated tubular and uncoiled",
+    "→ Yes",
+    "→ Yes"
+  ],
+  "input": [
+    {
+      "step": 1,
+      "label": "Agglutinated",
+      "description": "Wall composition (CHR_01)"
+    },
+    {
+      "step": 2,
+      "label": "No",
+      "description": "True septa / septation (AGG_Q1)"
+    },
+    {
+      "step": 3,
+      "label": "Elongated tubular and uncoiled",
+      "description": "General test form (AGG_Q2A -> AGG_Q2A.TUBULAR_UNCOILED)"
+    },
+    {
+      "step": 4,
+      "label": "Yes",
+      "description": "Branching of the tube (AGG_Q3B)"
+    },
+    {
+      "step": 5,
+      "label": "Yes",
+      "description": "Radiation of robust branches from a central area (AGG_Q4B)"
+    }
+  ],
+  "response": {
+    "nodeType": "genus",
+    "node": {
+      "name": "Rhabdammina",
+      "module": "AGGLUTINATED",
+      "flag": null,
+      "taxonomicReviewRequired": false,
+      "rules": {
+        "MANDATORY": [
+          {
+            "text": "Septa absent or no conventional chamber series",
+            "code": "M3"
+          },
+          {
+            "text": "Tubular architecture",
+            "code": "M2"
+          },
+          {
+            "text": "Agglutinated",
+            "code": "M1"
+          }
+        ],
+        "DIAGNOSTIC": [
+          {
+            "text": "Branches commonly radiate from a central area",
+            "code": "D2"
+          },
+          {
+            "text": "Strong branching",
+            "code": "D1"
+          }
+        ],
+        "SUPPORTING": [
+          {
+            "text": "Large irregular test",
+            "code": "S2"
+          },
+          {
+            "text": "Coarse agglutinated wall",
+            "code": "S1"
+          }
+        ],
+        "CONTRADICTORY": [
+          {
+            "text": "Regular planispiral coiling",
+            "code": "C2"
+          },
+          {
+            "text": "Simple unbranched straight tube",
+            "code": "C1"
+          }
+        ]
+      },
+      "closestComparisons": [
+        "Rhizammina"
+      ]
+    }
+  },
+  "stepTrace": [
+    {
+      "step": 1,
+      "selectedLabel": "Agglutinated",
+      "endpoint": "/api/diagnose/question/entry",
+      "request": {
+        "module": "AGGLUTINATED"
+      },
+      "responseNodeType": "question",
+      "responseNodeIdOrName": "AGG_Q1"
+    },
+    {
+      "step": 2,
+      "selectedLabel": "No",
+      "endpoint": "/api/diagnose/question",
+      "request": {
+        "nodeId": "AGG_Q1",
+        "answerKey": "AGG_Q1.ABSENT"
+      },
+      "responseNodeType": "question",
+      "responseNodeIdOrName": "AGG_Q2A"
+    },
+    {
+      "step": 3,
+      "selectedLabel": "Elongated tubular and uncoiled",
+      "endpoint": "/api/diagnose/question",
+      "request": {
+        "nodeId": "AGG_Q2A",
+        "answerKey": "AGG_Q2A.TUBULAR_UNCOILED"
+      },
+      "responseNodeType": "question",
+      "responseNodeIdOrName": "AGG_Q3B"
+    },
+    {
+      "step": 4,
+      "selectedLabel": "Yes",
+      "endpoint": "/api/diagnose/question",
+      "request": {
+        "nodeId": "AGG_Q3B",
+        "answerKey": "AGG_Q3B.YES"
+      },
+      "responseNodeType": "question",
+      "responseNodeIdOrName": "AGG_Q4B"
+    },
+    {
+      "step": 5,
+      "selectedLabel": "Yes",
+      "endpoint": "/api/diagnose/question",
+      "request": {
+        "nodeId": "AGG_Q4B",
+        "answerKey": "AGG_Q4B.YES"
+      },
+      "responseNodeType": "genus",
+      "responseNodeIdOrName": "Rhabdammina"
+    }
+  ]
+}

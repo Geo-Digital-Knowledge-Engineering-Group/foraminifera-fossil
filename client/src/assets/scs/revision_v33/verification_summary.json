@@ -112,5 +112,29 @@
       "authority": "Schlumberger & Munier-Chalmas, 1884"
     }
   },
-  "browser": null
+  "browser": {
+    "captureMode": "local",
+    "capturedAt": "2026-12-11T15:22:30.791Z",
+    "releaseTag": "v33",
+    "dataSha256": "c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13",
+    "footerVersionText": "GeoKnow v33 · c99ecad0",
+    "passed": true,
+    "panelsCaptured": [
+      "Figure_3a_Rhabdammina_Wizard.png",
+      "Figure_3b_Rhabdammina_WoRMS.png",
+      "Figure_3c_ScenarioA_Ranking.png",
+      "Figure_3d_ScenarioA_Exclusions.png"
+    ],
+    "rhabdamminaBreadcrumbValid": true,
+    "rhabdamminaWormsAphiaId": 112315,
+    "scenarioAIdentification": "Ammodiscus",
+    "scenarioAScore": 19,
+    "scenarioAExcludedCount": 18,
+    "characterRows": 21,
+    "sectionWarningRendered": true,
+    "sectionWarningChangesRanking": false,
+    "pageErrors": [],
+    "deviceScaleFactor": 2,
+    "productionModified": false
+  }
 }
