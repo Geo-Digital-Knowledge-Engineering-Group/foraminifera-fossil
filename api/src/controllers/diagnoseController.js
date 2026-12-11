@@ -65,53 +65,112 @@ exports.question = async (req, res) => {
       return res.status(400).json({ success: false, error: "answerKey or answerValue required" });
     }
 
-    // ── NOT_OBSERVABLE: user can't determine this character ─────────────────
-    // Collect all genera reachable from all branches of this question node
-    // and return an informative outcome so the wizard doesn't crash.
-    if (answerValue === "NOT_OBSERVABLE" || answerKey === "NOT_OBSERVABLE") {
-      const reachableResult = await session.run(
-        `MATCH (q:Question {id: $nodeId})-[:ANSWER*1..10]->(g:Genus)
-         RETURN DISTINCT g.name AS name, g.module AS module
-         ORDER BY g.name`,
-        { nodeId }
-      );
-      const reachableGenera = reachableResult.records.map((r) => ({
-        name: r.get("name"),
-        module: r.get("module"),
-      }));
+    // ── Neutral states (NOT_OBSERVABLE and UNCERTAIN) ──────────────────────
+    // Both neutral states are treated identically: they match a '*' edge ONLY
+    // when '*' is the sole outgoing edge of the question; otherwise they return
+    // the reachable genera + available branches outcome with neutralState.
+    const neutralState = NEUTRAL_STATES.has(answerKey)
+      ? answerKey
+      : NEUTRAL_STATES.has(answerValue)
+        ? answerValue
+        : null;
 
-      // Also check how many remaining questions there are on the branches
+    let rec = null;
+
+    if (neutralState) {
+      if (nodeId === "START") {
+        const allRes = await session.run(
+          `MATCH (g:Genus)-[:BELONGS_TO]->(m:Module)
+           RETURN g.name AS name, m.name AS module
+           ORDER BY g.name`
+        );
+        const reachableGenera = allRes.records.map((r) => ({
+          name: r.get("name"),
+          module: r.get("module"),
+        }));
+        return res.json({
+          nodeType: "outcome",
+          neutralState,
+          node: {
+            id: `START_${neutralState}`,
+            kind: neutralState,
+            neutralState,
+            message:
+              neutralState === "UNCERTAIN"
+                ? `Kavkı bileşiminden emin olunamadığından modül seçilmedi. Tüm ${reachableGenera.length} cins aktif aday olarak kalır.`
+                : `Kavkı bileşimi gözlenemediğinden modül seçilmedi. Tüm ${reachableGenera.length} cins aktif aday olarak kalır.`,
+            reachableGenera,
+            skippedQuestion: "START",
+            availableBranches: [
+              { answerKey: "START.AGGLUTINATED", value: "AGGLUTINATED", labelEn: "Agglutinated", labelTr: "Aglütinat", nextType: "question" },
+              { answerKey: "START.PORCELANEOUS", value: "PORCELANEOUS", labelEn: "Porcelaneous", labelTr: "Porselen", nextType: "question" },
+              { answerKey: "START.HYALINE", value: "HYALINE", labelEn: "Hyaline", labelTr: "Hyalin", nextType: "question" },
+            ],
+          },
+        });
+      }
+
       const branchResult = await session.run(
         `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
          RETURN a.key AS answerKey, a.value AS value, a.labelTr AS labelTr, a.labelEn AS labelEn,
+                labels(next) AS labels, next,
                 CASE WHEN next:Genus THEN 'genus' WHEN next:Outcome THEN 'outcome' ELSE 'question' END AS nextType
          ORDER BY a.value, a.key`,
         { nodeId }
       );
-      const branches = branchResult.records.map((r) => ({
-        answerKey: r.get("answerKey") || null,
-        value: r.get("value"),
-        labelEn: r.get("labelEn"),
-        labelTr: r.get("labelTr"),
-        nextType: r.get("nextType"),
-      }));
 
-      return res.json({
-        nodeType: "outcome",
-        node: {
-          id: `${nodeId}_NOT_OBSERVABLE`,
-          kind: "NOT_OBSERVABLE",
-          message: `Bu karakter gözlenemediğinden karar ağacında ilerlenemiyor. Bu noktadan itibaren ${reachableGenera.length} olası cins bulunuyor.`,
-          reachableGenera,
-          skippedQuestion: nodeId,
-          availableBranches: branches,
-        },
-      });
+      if (branchResult.records.length === 0) {
+        return res.status(404).json({
+          success: false,
+          error: `Question not found: ${nodeId}`,
+        });
+      }
+
+      // Match '*' ONLY if '*' is the question's sole outgoing edge.
+      if (
+        branchResult.records.length === 1 &&
+        branchResult.records[0].get("value") === "*"
+      ) {
+        rec = branchResult.records[0];
+      } else {
+        const reachableResult = await session.run(
+          `MATCH (q:Question {id: $nodeId})-[:ANSWER*1..10]->(g:Genus)
+           RETURN DISTINCT g.name AS name, g.module AS module
+           ORDER BY g.name`,
+          { nodeId }
+        );
+        const reachableGenera = reachableResult.records.map((r) => ({
+          name: r.get("name"),
+          module: r.get("module"),
+        }));
+        const branches = branchResult.records.map((r) => ({
+          answerKey: r.get("answerKey") || null,
+          value: r.get("value"),
+          labelEn: r.get("labelEn"),
+          labelTr: r.get("labelTr"),
+          nextType: r.get("nextType"),
+        }));
+
+        return res.json({
+          nodeType: "outcome",
+          neutralState,
+          node: {
+            id: `${nodeId}_${neutralState}`,
+            kind: neutralState,
+            neutralState,
+            message:
+              neutralState === "UNCERTAIN"
+                ? `Bu karakterden emin olunamadığından karar ağacında ilerlenemiyor. Bu noktadan itibaren ${reachableGenera.length} olası cins bulunuyor.`
+                : `Bu karakter gözlenemediğinden karar ağacında ilerlenemiyor. Bu noktadan itibaren ${reachableGenera.length} olası cins bulunuyor.`,
+            reachableGenera,
+            skippedQuestion: nodeId,
+            availableBranches: branches,
+          },
+        });
+      }
     }
 
-    let rec = null;
-
-    if (answerKey) {
+    if (!rec && answerKey) {
       const keyResult = await session.run(
         `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
          WHERE a.key = $answerKey
@@ -132,7 +191,7 @@ exports.question = async (req, res) => {
         });
       }
       rec = keyResult.records[0];
-    } else {
+    } else if (!rec) {
       const valueResult = await session.run(
         `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
          WHERE a.value = $answerValue OR a.value = '*'
@@ -162,7 +221,7 @@ exports.question = async (req, res) => {
         });
       } else if (wildcardMatches.length === 1) {
         rec = wildcardMatches[0];
-      } else {
+      } else if (!rec) {
         return res.status(404).json({
           success: false,
           error: `No edge from ${nodeId} with value ${answerValue}`,
@@ -198,6 +257,7 @@ exports.question = async (req, res) => {
 
       return res.json({
         nodeType: "genus",
+        ...(neutralState ? { neutralState } : {}),
         node: {
           name: nextNode.name,
           module: moduleName,
@@ -212,6 +272,7 @@ exports.question = async (req, res) => {
     if (nodeLabels.includes("Outcome")) {
       return res.json({
         nodeType: "outcome",
+        ...(neutralState ? { neutralState } : {}),
         node: {
           id: nextNode.id,
           kind: nextNode.kind,
@@ -258,6 +319,7 @@ exports.question = async (req, res) => {
 
     return res.json({
       nodeType: "question",
+      ...(neutralState ? { neutralState } : {}),
       node: {
         id: nextNode.id,
         code: nextNode.code,

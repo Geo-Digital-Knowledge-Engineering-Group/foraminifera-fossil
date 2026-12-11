@@ -195,6 +195,17 @@ function WizardMode({ onBack, onSwitchMode }) {
       // ── Step A: CHR_01 composition chosen → fetch module entry question ──
       if (current.nodeType === "module_select") {
         const moduleCode = answer.code || answer.value; // e.g. "AGGLUTINATED"
+        if (moduleCode === "NOT_OBSERVABLE" || moduleCode === "UNCERTAIN") {
+          const res = await fetch(`${API}/question`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nodeId: "START", answerValue: moduleCode }),
+          });
+          const data = await res.json();
+          if (!res.ok || data.success === false) throw new Error(data.error || "Sunucu hatası");
+          setCrumbs((c) => [...c, { q: qText, a: aLabel }]);
+          setResult(data); setCurrent(null);
+          return;
+        }
         const res  = await fetch(`${API}/question/entry`, {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ module: moduleCode }),
@@ -377,10 +388,18 @@ function QuestionCard({ current, onAnswer, onBack }) {
       <div className="question-nav">
         {onBack && <button className="nav-btn back-btn" onClick={onBack}>← Back</button>}
         <button
-          className="nav-btn skip-btn"
-          onClick={() => onAnswer({ value: "NOT_OBSERVABLE", labelTr: "Gözlenemiyor / Emin Değilim", labelEn: "Not Observable / Not Sure" })}
+          type="button"
+          className="nav-btn skip-btn not-observable-btn"
+          onClick={() => onAnswer({ value: "NOT_OBSERVABLE", labelTr: "Gözlenemiyor", labelEn: "Not Observable" })}
         >
-          {t("btn.skip")}
+          {t("btn.not_observable")}
+        </button>
+        <button
+          type="button"
+          className="nav-btn skip-btn uncertain-btn"
+          onClick={() => onAnswer({ value: "UNCERTAIN", labelTr: "Emin değilim", labelEn: "Uncertain" })}
+        >
+          {t("btn.uncertain")}
         </button>
       </div>
     </div>
@@ -394,34 +413,51 @@ function ResultCard({ result, onReset, onBack }) {
 
   if (nodeType === "outcome") {
     const isIndet = node.kind === "INDETERMINATE";
-    const isNotObs = node.kind === "NOT_OBSERVABLE";
+    const neutralState =
+      result.neutralState ||
+      node.neutralState ||
+      (node.kind === "NOT_OBSERVABLE" || node.kind === "UNCERTAIN" ? node.kind : null);
+    const isNeutral = Boolean(neutralState);
+    const isUncertain = neutralState === "UNCERTAIN";
 
     return (
       <div className="result-card outcome-card">
         <div
           className="result-status"
           style={{
-            background: isNotObs ? "var(--ms-warning-bg)" : "var(--ms-danger-bg)",
-            color: isNotObs ? "var(--ms-warning)" : "var(--ms-danger)",
+            background: isNeutral ? "var(--ms-warning-bg)" : "var(--ms-danger-bg)",
+            color: isNeutral ? "var(--ms-warning)" : "var(--ms-danger)",
           }}
         >
-          {isNotObs ? (lang === 'tr' ? "GÖZLENEMİYOR" : "NOT OBSERVABLE") : isIndet ? (lang === 'tr' ? "BELİRSİZ SONUÇ" : "INDETERMINATE RESULT") : (lang === 'tr' ? "YÖNLENDİRME" : "FORWARDING")}
+          {isNeutral
+            ? isUncertain
+              ? (lang === 'tr' ? "EMİN DEĞİLİM" : "UNCERTAIN")
+              : (lang === 'tr' ? "GÖZLENEMİYOR" : "NOT OBSERVABLE")
+            : isIndet
+              ? (lang === 'tr' ? "BELİRSİZ SONUÇ" : "INDETERMINATE RESULT")
+              : (lang === 'tr' ? "YÖNLENDİRME" : "FORWARDING")}
         </div>
 
         <h3 className="result-genus" style={{ fontSize: "20px" }}>
-          {isNotObs ? (lang === 'tr' ? "Bu karakter belirlenemedi" : "This character could not be determined") : node.id.replace(/_/g, " ")}
+          {isNeutral
+            ? isUncertain
+              ? (lang === 'tr' ? "Bu karakterden emin olunamadı" : "This character state is uncertain")
+              : (lang === 'tr' ? "Bu karakter gözlenemedi" : "This character could not be observed")
+            : node.id.replace(/_/g, " ")}
         </h3>
 
         <p style={{ color: "var(--color-text-muted)", fontSize: "14px", lineHeight: "1.6", marginBottom: "16px" }}>
-          {isNotObs
-            ? (node.message || (lang === 'tr' ? "Bu karakter gözlenemediğinden karar ağacında ilerlenemiyor." : "Cannot proceed in decision tree because this character is not observable."))
+          {isNeutral
+            ? (node.message || (isUncertain
+              ? (lang === 'tr' ? "Bu karakterden emin olunamadığından karar ağacında ilerlenemiyor." : "Cannot proceed in decision tree because this character state is uncertain.")
+              : (lang === 'tr' ? "Bu karakter gözlenemediğinden karar ağacında ilerlenemiyor." : "Cannot proceed in decision tree because this character is not observable.")))
             : isIndet
               ? (lang === 'tr' ? "Bu kesitte yeterli tanı bilgisi elde edilemedi. Farklı kesit yönü veya ek gözlem deneyin." : "Insufficient diagnostic information in this section. Try a different section or observation.")
               : (lang === 'tr' ? "Karar ağacı bu noktada başka bir dala yönlendiriyor." : "The decision tree forwards to another branch here.")}
         </p>
 
-        {/* NOT_OBSERVABLE: show reachable genera */}
-        {isNotObs && node.reachableGenera && node.reachableGenera.length > 0 && (
+        {/* Neutral state: show reachable genera */}
+        {isNeutral && node.reachableGenera && node.reachableGenera.length > 0 && (
           <div style={{ marginBottom: "16px" }}>
             <div style={{ fontSize: "14px", fontWeight: "600", marginBottom: "8px", color: "var(--color-text)" }}>
               {lang === 'tr' ? "Bu daldan erişilebilir olası cinsler" : "Reachable candidate genera from this branch"} ({node.reachableGenera.length}):
@@ -449,8 +485,8 @@ function ResultCard({ result, onReset, onBack }) {
           </div>
         )}
 
-        {/* NOT_OBSERVABLE: show available branches for re-selection */}
-        {isNotObs && node.availableBranches && node.availableBranches.length > 0 && (
+        {/* Neutral state: show available branches for re-selection */}
+        {isNeutral && node.availableBranches && node.availableBranches.length > 0 && (
           <div style={{
             background: "var(--ms-info-bg)",
             border: "1px solid var(--ms-blue-tint-strong)",
@@ -647,11 +683,11 @@ function ScoringMode({ onBack, onSwitchMode }) {
                     className={`chr-value-btn not-obs-btn${obs?.state === "NOT_OBSERVABLE" ? " selected" : ""}`}
                     onClick={() => toggleObs(chr.id, "__NOT_OBS__")}
                   >
-                    {t("btn.skip")}
+                    {t("btn.not_observable")}
                   </button>
                   <button className={`chr-value-btn not-obs-btn${obs?.state === 'UNCERTAIN' ? ' selected' : ''}`}
                     onClick={() => toggleObs(chr.id, '__UNCERTAIN__')}>
-                    {lang === 'tr' ? 'Belirsiz' : 'Uncertain'}
+                    {t("btn.uncertain")}
                   </button>
                 </div>
               </div>
