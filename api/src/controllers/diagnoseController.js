@@ -20,6 +20,7 @@
 
 const { getSession } = require("../db/neo4j");
 const { scoreGenera } = require("../services/scoring");
+const { validateAndNormalizeScoreInput } = require("../services/observationNormalization");
 
 const NEUTRAL_STATES = new Set(["NOT_OBSERVABLE", "UNCERTAIN"]);
 
@@ -353,11 +354,21 @@ exports.question = async (req, res) => {
  * Returns full scoring results ranked by score, with confidence status.
  */
 exports.score = async (req, res) => {
-  const { observations = {}, module: moduleParam } = req.body || {};
+  const validated = validateAndNormalizeScoreInput(req.body === undefined ? {} : req.body);
+  if (!validated.ok) {
+    return res.status(400).json({
+      success: false,
+      field: validated.field,
+      error: validated.error,
+    });
+  }
+
+  const observations = validated.observations;
+  const moduleParam = validated.module;
   const session = getSession();
 
   try {
-    // Determine module from CHR_01 or param
+    // Determine module from explicit param or evaluable CHR_01
     const CHR01_TO_MODULE = {
       AGGLUTINATED: "AGGLUTINATED",
       PORCELANEOUS: "PORCELANEOUS",
@@ -366,7 +377,7 @@ exports.score = async (req, res) => {
     const chr01 = observations["CHR_01"];
     const moduleName =
       moduleParam ||
-      (chr01 && !NEUTRAL_STATES.has(chr01.state) && CHR01_TO_MODULE[chr01.value]) ||
+      (chr01 && chr01.value && !NEUTRAL_STATES.has(chr01.state) && CHR01_TO_MODULE[chr01.value]) ||
       null;
 
     // Fetch all genera + their rules (with REFERS_TO character mappings)
@@ -419,7 +430,14 @@ exports.score = async (req, res) => {
 
     res.json({
       success: true,
-      observedCharacterCount: Object.keys(observations).filter(k => k !== "CHR_01" && k !== "CHR_21" && observations[k] && (observations[k].state === "PRESENT" || observations[k].state === "ABSENT")).length,
+      observedCharacterCount: Object.keys(observations).filter(
+        (k) =>
+          k !== "CHR_01" &&
+          k !== "CHR_21" &&
+          observations[k] &&
+          observations[k].value &&
+          (observations[k].state === "PRESENT" || observations[k].state === "ABSENT")
+      ).length,
       module: moduleName,
       ...scoredResults
     });
