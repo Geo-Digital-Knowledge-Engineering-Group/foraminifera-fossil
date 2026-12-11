@@ -24,6 +24,7 @@ require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const neo4j = require("neo4j-driver");
+const { validateDecisionTrees } = require("./src/services/treeValidation");
 
 // ── Data paths ──────────────────────────────────────────────────────────
 const DATA_DIR = path.join(__dirname, "data");
@@ -33,10 +34,15 @@ function loadJSON(filename) {
 }
 
 // ── Neo4j connection ────────────────────────────────────────────────────
-const driver = neo4j.driver(
-  process.env.NEO4J_URI,
-  neo4j.auth.basic(process.env.NEO4J_USERNAME, process.env.NEO4J_PASSWORD)
-);
+function createImportDriver() {
+  return neo4j.driver(
+    process.env.NEO4J_URI,
+    neo4j.auth.basic(
+      process.env.NEO4J_USERNAME || process.env.NEO4J_USER,
+      process.env.NEO4J_PASSWORD
+    )
+  );
+}
 
 // ── Helpers ─────────────────────────────────────────────────────────────
 const LEVEL_NAMES = {
@@ -361,23 +367,18 @@ async function step9_createDecisionTrees(session) {
     // ANSWER edges
     for (const node of tree.nodes) {
       for (const a of node.answers) {
+        const answerKey = a.answer_key;
         const value = a.value;
         const labelEn = a.label_en || a.value;
         const labelTr = a.label_tr || "";
         const nxt = a.next;
 
-        const relProps = { value: "$value", labelEn: "$labelEn" };
-        const params = { qId: node.id, value, labelEn };
+        const params = { qId: node.id, answerKey, value, labelEn };
 
+        let setProps = `r.value = $value, r.labelEn = $labelEn`;
         if (labelTr) {
-          relProps.labelTr = "$labelTr";
           params.labelTr = labelTr;
-        }
-
-        // Build relationship property string
-        let relPropStr = `value: $value, labelEn: $labelEn`;
-        if (labelTr) {
-          relPropStr += `, labelTr: $labelTr`;
+          setProps += `, r.labelTr = $labelTr`;
         }
 
         if (nxt.startsWith("GENUS:")) {
@@ -385,7 +386,8 @@ async function step9_createDecisionTrees(session) {
           params.genus = genusName;
           stmts.push({
             cypher: `MATCH (q:Question {id: $qId}), (g:Genus {name: $genus})
-                     MERGE (q)-[:ANSWER {${relPropStr}}]->(g)`,
+                     MERGE (q)-[r:ANSWER {key: $answerKey}]->(g)
+                     SET ${setProps}`,
             params,
           });
         } else if (
@@ -403,7 +405,8 @@ async function step9_createDecisionTrees(session) {
           });
           stmts.push({
             cypher: `MATCH (q:Question {id: $qId}), (o:Outcome {id: $outcomeId})
-                     MERGE (q)-[:ANSWER {${relPropStr}}]->(o)`,
+                     MERGE (q)-[r:ANSWER {key: $answerKey}]->(o)
+                     SET ${setProps}`,
             params,
           });
         } else {
@@ -411,7 +414,8 @@ async function step9_createDecisionTrees(session) {
           params.nextQ = nxt;
           stmts.push({
             cypher: `MATCH (a:Question {id: $qId}), (b:Question {id: $nextQ})
-                     MERGE (a)-[:ANSWER {${relPropStr}}]->(b)`,
+                     MERGE (a)-[r:ANSWER {key: $answerKey}]->(b)
+                     SET ${setProps}`,
             params,
           });
         }
@@ -669,12 +673,16 @@ async function verify(session) {
 // ═══════════════════════════════════════════════════════════════════════
 
 async function main() {
+  validateDecisionTrees(trees);
+
   console.log("═".repeat(60));
   console.log("  FORAM ONTOLOGY v1.0 — NEO4J AURA IMPORT");
   console.log("  URI: " + process.env.NEO4J_URI);
   console.log("═".repeat(60));
 
-  const session = driver.session();
+  const driver = createImportDriver();
+  const db = process.env.NEO4J_DATABASE;
+  const session = driver.session(db ? { database: db } : undefined);
   const startTime = Date.now();
 
   try {
@@ -698,6 +706,7 @@ async function main() {
   } catch (error) {
     console.error("\n✗ HATA:", error.message);
     if (error.code) console.error("  Neo4j kodu:", error.code);
+    process.exitCode = 1;
     throw error;
   } finally {
     await session.close();
@@ -705,4 +714,12 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  main().catch(() => {
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {
+  validateDecisionTrees,
+};

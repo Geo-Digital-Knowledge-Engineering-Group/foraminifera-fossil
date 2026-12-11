@@ -35,7 +35,7 @@ const NEUTRAL_STATES = new Set(["NOT_OBSERVABLE", "UNCERTAIN"]);
  *   nodeType: "question" | "genus" | "outcome" | "module_select"
  */
 exports.question = async (req, res) => {
-  const { nodeId, answerValue, module: moduleName } = req.body || {};
+  const { nodeId, answerKey, answerValue, module: moduleName } = req.body || {};
   const session = getSession();
 
   try {
@@ -61,14 +61,14 @@ exports.question = async (req, res) => {
     }
 
     // ── Case 2: Walk ANSWER edge from current Question node
-    if (!answerValue) {
-      return res.status(400).json({ success: false, error: "answerValue required" });
+    if (!answerKey && !answerValue) {
+      return res.status(400).json({ success: false, error: "answerKey or answerValue required" });
     }
 
     // ── NOT_OBSERVABLE: user can't determine this character ─────────────────
     // Collect all genera reachable from all branches of this question node
     // and return an informative outcome so the wizard doesn't crash.
-    if (answerValue === "NOT_OBSERVABLE") {
+    if (answerValue === "NOT_OBSERVABLE" || answerKey === "NOT_OBSERVABLE") {
       const reachableResult = await session.run(
         `MATCH (q:Question {id: $nodeId})-[:ANSWER*1..10]->(g:Genus)
          RETURN DISTINCT g.name AS name, g.module AS module
@@ -83,13 +83,15 @@ exports.question = async (req, res) => {
       // Also check how many remaining questions there are on the branches
       const branchResult = await session.run(
         `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
-         RETURN a.value AS value, a.labelTr AS labelTr,
+         RETURN a.key AS answerKey, a.value AS value, a.labelTr AS labelTr, a.labelEn AS labelEn,
                 CASE WHEN next:Genus THEN 'genus' WHEN next:Outcome THEN 'outcome' ELSE 'question' END AS nextType
-         ORDER BY a.value`,
+         ORDER BY a.value, a.key`,
         { nodeId }
       );
       const branches = branchResult.records.map((r) => ({
+        answerKey: r.get("answerKey") || null,
         value: r.get("value"),
+        labelEn: r.get("labelEn"),
         labelTr: r.get("labelTr"),
         nextType: r.get("nextType"),
       }));
@@ -107,23 +109,66 @@ exports.question = async (req, res) => {
       });
     }
 
-    const result = await session.run(
-      `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
-       WHERE a.value = $answerValue OR a.value = '*'
-       RETURN labels(next) AS labels, next, a.value AS val
-       ORDER BY a.value = $answerValue DESC
-       LIMIT 1`,
-      { nodeId, answerValue }
-    );
+    let rec = null;
 
-    if (result.records.length === 0) {
-      return res.status(404).json({
-        success: false,
-        error: `No edge from ${nodeId} with value ${answerValue}`,
-      });
+    if (answerKey) {
+      const keyResult = await session.run(
+        `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
+         WHERE a.key = $answerKey
+         RETURN labels(next) AS labels, next, a.key AS answerKey, a.value AS val`,
+        { nodeId, answerKey }
+      );
+
+      if (keyResult.records.length === 0) {
+        return res.status(404).json({
+          success: false,
+          error: `No edge from ${nodeId} with answerKey ${answerKey}`,
+        });
+      }
+      if (keyResult.records.length > 1) {
+        return res.status(409).json({
+          success: false,
+          error: `Ambiguous answerKey ${answerKey} on ${nodeId}`,
+        });
+      }
+      rec = keyResult.records[0];
+    } else {
+      const valueResult = await session.run(
+        `MATCH (q:Question {id: $nodeId})-[a:ANSWER]->(next)
+         WHERE a.value = $answerValue OR a.value = '*'
+         RETURN labels(next) AS labels, next, a.key AS answerKey, a.value AS val`,
+        { nodeId, answerValue }
+      );
+
+      const exactMatches = valueResult.records.filter((r) => r.get("val") === answerValue);
+      const wildcardMatches = valueResult.records.filter((r) => r.get("val") === "*");
+
+      if (exactMatches.length > 1) {
+        return res.status(409).json({
+          success: false,
+          error: `Ambiguous answerValue '${answerValue}' for question ${nodeId}; pass answerKey instead.`,
+          nodeId,
+          answerValue,
+          matchingAnswerKeys: exactMatches.map((r) => r.get("answerKey")).filter(Boolean),
+        });
+      }
+      if (exactMatches.length === 1) {
+        rec = exactMatches[0];
+      } else if (wildcardMatches.length > 1) {
+        return res.status(409).json({
+          success: false,
+          error: `Ambiguous wildcard edge for question ${nodeId}; pass answerKey instead.`,
+          nodeId,
+        });
+      } else if (wildcardMatches.length === 1) {
+        rec = wildcardMatches[0];
+      } else {
+        return res.status(404).json({
+          success: false,
+          error: `No edge from ${nodeId} with value ${answerValue}`,
+        });
+      }
     }
-
-    const rec = result.records[0];
     const nodeLabels = rec.get("labels");
     const nextNode = rec.get("next").properties;
 
@@ -177,13 +222,14 @@ exports.question = async (req, res) => {
     // Question node: return question data + its possible answers
     const answersResult = await session.run(
       `MATCH (q:Question {id: $qId})-[a:ANSWER]->(next)
-       RETURN a.value AS value, a.labelTr AS labelTr, a.labelEn AS labelEn,
+       RETURN a.key AS answerKey, a.value AS value, a.labelTr AS labelTr, a.labelEn AS labelEn,
               CASE WHEN next:Genus THEN 'genus' WHEN next:Outcome THEN 'outcome' ELSE 'question' END AS nextType
-       ORDER BY a.value`,
+       ORDER BY a.value, a.key`,
       { qId: nextNode.id }
     );
 
     const answers = answersResult.records.map((r) => ({
+      answerKey: r.get("answerKey") || null,
       value: r.get("value"),
       labelEn: r.get("labelEn"),
       labelTr: r.get("labelTr"),
@@ -371,12 +417,13 @@ exports.questionEntry = async (req, res) => {
 
     const answersResult = await session.run(
       `MATCH (q:Question {id: $qId})-[a:ANSWER]->(next)
-       RETURN a.value AS value, a.labelTr AS labelTr, a.labelEn AS labelEn,
+       RETURN a.key AS answerKey, a.value AS value, a.labelTr AS labelTr, a.labelEn AS labelEn,
               CASE WHEN next:Genus THEN 'genus' WHEN next:Outcome THEN 'outcome' ELSE 'question' END AS nextType
-       ORDER BY a.value`,
+       ORDER BY a.value, a.key`,
       { qId: qNode.id }
     );
     const answers = answersResult.records.map((r) => ({
+      answerKey: r.get("answerKey") || null,
       value: r.get("value"),
       labelEn: r.get("labelEn"),
       labelTr: r.get("labelTr"),

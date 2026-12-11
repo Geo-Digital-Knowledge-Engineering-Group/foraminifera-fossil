@@ -16,7 +16,8 @@
           "next": "HYA_Q2A",
           "maps_to": {
             "CHR_06": "PLANISPIRAL"
-          }
+          },
+          "answer_key": "HYA_Q1.PLANISPIRAL"
         },
         {
           "value": "TROCHOSPIRAL",
@@ -24,7 +25,8 @@
           "next": "HYA_Q2B",
           "maps_to": {
             "CHR_06": "TROCHOSPIRAL"
-          }
+          },
+          "answer_key": "HYA_Q1.TROCHOSPIRAL"
         },
         {
           "value": "ANNULAR_CYCLIC",
@@ -33,7 +35,8 @@
           "next": "HYA_Q2C",
           "maps_to": {
             "CHR_05": "ANNULAR"
-          }
+          },
+          "answer_key": "HYA_Q1.ANNULAR_CYCLIC"
         }
       ],
       "routing_only": true
@@ -50,13 +53,15 @@
           "value": "PRESENT",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "HYA_Q3A"
+          "next": "HYA_Q3A",
+          "answer_key": "HYA_Q2A.PRESENT"
         },
         {
           "value": "ABSENT",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "HYA_Q3B"
+          "next": "HYA_Q3B",
+          "answer_key": "HYA_Q2A.ABSENT"
         }
       ]
     },
@@ -78,7 +83,8 @@
           ],
           "evidence": [
             "equatorial chambers subdivided"
-          ]
+          ],
+          "answer_key": "HYA_Q3A.ABSENT"
         },
         {
           "value": "PRESENT",
@@ -91,7 +97,8 @@
           "evidence": [
             "lateral chamberlets",
             "pillars"
-          ]
+          ],
+          "answer_key": "HYA_Q3A.PRESENT"
         }
       ]
     },
@@ -106,17 +113,20 @@
         {
           "value": "ABSENT",
           "label_en": "Absent",
-          "next": "GENUS:Lenticulina"
+          "next": "GENUS:Lenticulina",
+          "answer_key": "HYA_Q3B.ABSENT"
         },
         {
           "value": "STRONG",
           "label_en": "Exceptionally thick or massive",
-          "next": "GENUS:Chordoperculinoides"
+          "next": "GENUS:Chordoperculinoides",
+          "answer_key": "HYA_Q3B.STRONG"
         },
         {
           "value": "WEAK",
           "label_en": "Present, not massive",
-          "next": "HYA_Q5A"
+          "next": "HYA_Q5A",
+          "answer_key": "HYA_Q3B.WEAK"
         }
       ]
     },
@@ -132,13 +142,15 @@
           "value": "FLATTENED",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "HYA_Q6A"
+          "next": "HYA_Q6A",
+          "answer_key": "HYA_Q5A.FLATTENED"
         },
         {
           "value": "LENTICULAR",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "HYA_Q6B"
+          "next": "HYA_Q6B",
+          "answer_key": "HYA_Q5A.LENTICULAR"
         }
       ]
     },
@@ -154,13 +166,15 @@
           "value": "EVOLUTE",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Operculina"
+          "next": "GENUS:Operculina",
+          "answer_key": "HYA_Q6A.EVOLUTE"
         },
         {
           "value": "SEMI_INVOLUTE",
           "label_en": "No — test remains extremely flat/planar",
           "label_tr": "Hayır — kavkı son derece yassı/düzlemsel kalıyor",
-          "next": "GENUS:Planocamerinoides"
+          "next": "GENUS:Planocamerinoides",
+          "answer_key": "HYA_Q6A.SEMI_INVOLUTE"
         }
       ]
     },
@@ -176,19 +190,22 @@
           "value": "INVOLUTE",
           "label_en": "Mostly covered / involute",
           "label_tr": "Çoğunlukla örtülü / involüt",
-          "next": "HYA_Q7A"
+          "next": "HYA_Q7A",
+          "answer_key": "HYA_Q6B.INVOLUTE"
         },
         {
           "value": "SEMI_INVOLUTE",
           "label_en": "Partly exposed / semi-evolute",
           "label_tr": "Kısmen açık / yarı evolüt",
-          "next": "HYA_Q7B"
+          "next": "HYA_Q7B",
+          "answer_key": "HYA_Q6B.SEMI_INVOLUTE"
         },
         {
           "value": "EVOLUTE",
           "label_en": "Widely exposed / evolute",
           "label_tr": "Geniş açık / evolüt",
-          "next": "GENUS:Operculina"
+          "next": "GENUS:Operculina",
+          "answer_key": "HYA_Q6B.EVOLUTE"
         }
       ]
     },
@@ -204,7 +221,8 @@
           "value": "STRONG",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Ranikothalia"
+          "next": "GENUS:Ranikothalia",
+          "answer_key": "HYA_Q7A.STRONG"
         },
         {
           "value": "ABSENT",
@@ -218,7 +236,8 @@
             "involute planispiral test",
             "well-developed marginal cord",
             "septal filaments"
-          ]
+          ],
+          "answer_key": "HYA_Q7A.ABSENT"
         }
       ]
     },
@@ -233,13 +252,15 @@
           "value": "FLATTENED",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Assilina"
+          "next": "GENUS:Assilina",
+          "answer_key": "HYA_Q7B.FLATTENED"
         },
         {
           "value": "LENTICULAR",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "HYA_Q8A"
+          "next": "HYA_Q8A",
+          "answer_key": "HYA_Q7B.LENTICULAR"
         }
       ],
       "routing_only": true,
@@ -259,7 +280,8 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Nummulitoides"
+          "next": "GENUS:Nummulitoides",
+          "answer_key": "HYA_Q8A.YES"
         },
         {
           "value": "NO",
@@ -268,7 +290,8 @@
             "simple early nummulitid architecture",
             "no massive marginal cord",
             "no extreme flattening"
-          ]
+          ],
+          "answer_key": "HYA_Q8A.NO"
         }
       ]
     },
@@ -284,13 +307,15 @@
           "value": "COMPLEX",
           "label_en": "Large / complex",
           "label_tr": "Büyük / karmaşık",
-          "next": "HYA_Q3BT"
+          "next": "HYA_Q3BT",
+          "answer_key": "HYA_Q2B.COMPLEX"
         },
         {
           "value": "SIMPLE",
           "label_en": "Small-medium",
           "label_tr": "Küçük-orta",
-          "next": "HYA_Q3CS"
+          "next": "HYA_Q3CS",
+          "answer_key": "HYA_Q2B.SIMPLE"
         }
       ]
     },
@@ -310,13 +335,15 @@
           "evidence": [
             "strong dorsal/ventral asymmetry",
             "robust internal pillars"
-          ]
+          ],
+          "answer_key": "HYA_Q3BT.CONICAL"
         },
         {
           "value": "LENTICULAR",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "HYA_Q4BT"
+          "next": "HYA_Q4BT",
+          "answer_key": "HYA_Q3BT.LENTICULAR"
         }
       ]
     },
@@ -336,7 +363,8 @@
           "evidence": [
             "compact lenticular test",
             "strong pillars"
-          ]
+          ],
+          "answer_key": "HYA_Q4BT.STRONG"
         },
         {
           "value": "WEAK",
@@ -345,7 +373,8 @@
           "next": "HYA_Q5BT",
           "also_values": [
             "ABSENT"
-          ]
+          ],
+          "answer_key": "HYA_Q4BT.WEAK"
         }
       ]
     },
@@ -363,11 +392,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Daviesina"
+          "next": "GENUS:Daviesina",
+          "answer_key": "HYA_Q5BT.YES"
         },
         {
           "value": "NO",
-          "next": "HYA_Q6BT"
+          "next": "HYA_Q6BT",
+          "answer_key": "HYA_Q5BT.NO"
         }
       ]
     },
@@ -382,7 +413,8 @@
           "value": "STRONG",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Miscellanea"
+          "next": "GENUS:Miscellanea",
+          "answer_key": "HYA_Q6BT.STRONG"
         },
         {
           "value": "WEAK",
@@ -391,7 +423,8 @@
           "next": "INDETERMINATE:LARGE_ROTALIID",
           "also_values": [
             "ABSENT"
-          ]
+          ],
+          "answer_key": "HYA_Q6BT.WEAK"
         }
       ],
       "routing_only": true,
@@ -409,7 +442,8 @@
           "value": "STRONG",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Laffitteina"
+          "next": "GENUS:Laffitteina",
+          "answer_key": "HYA_Q3CS.STRONG"
         },
         {
           "value": "WEAK",
@@ -418,7 +452,8 @@
           "next": "HYA_Q4CS",
           "also_values": [
             "ABSENT"
-          ]
+          ],
+          "answer_key": "HYA_Q3CS.WEAK"
         }
       ]
     },
@@ -434,13 +469,15 @@
           "value": "LENTICULAR",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Rotalia"
+          "next": "GENUS:Rotalia",
+          "answer_key": "HYA_Q4CS.LENTICULAR"
         },
         {
           "value": "OTHER",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "HYA_Q5CS"
+          "next": "HYA_Q5CS",
+          "answer_key": "HYA_Q4CS.OTHER"
         }
       ]
     },
@@ -457,11 +494,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Pararotalia"
+          "next": "GENUS:Pararotalia",
+          "answer_key": "HYA_Q5CS.YES"
         },
         {
           "value": "NO",
-          "next": "HYA_Q6CS"
+          "next": "HYA_Q6CS",
+          "answer_key": "HYA_Q5CS.NO"
         }
       ]
     },
@@ -478,11 +517,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Cuvillierina"
+          "next": "GENUS:Cuvillierina",
+          "answer_key": "HYA_Q6CS.YES"
         },
         {
           "value": "NO",
-          "next": "HYA_Q7CS"
+          "next": "HYA_Q7CS",
+          "answer_key": "HYA_Q6CS.NO"
         }
       ]
     },
@@ -499,11 +540,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Ornatorotalia"
+          "next": "GENUS:Ornatorotalia",
+          "answer_key": "HYA_Q7CS.YES"
         },
         {
           "value": "NO",
-          "next": "HYA_Q8CS"
+          "next": "HYA_Q8CS",
+          "answer_key": "HYA_Q7CS.NO"
         }
       ]
     },
@@ -520,11 +563,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Granorotalia"
+          "next": "GENUS:Granorotalia",
+          "answer_key": "HYA_Q8CS.YES"
         },
         {
           "value": "NO",
-          "next": "INDETERMINATE:SMALL_ROTALIID"
+          "next": "INDETERMINATE:SMALL_ROTALIID",
+          "answer_key": "HYA_Q8CS.NO"
         }
       ]
     },
@@ -541,7 +586,8 @@
           "value": "ABSENT",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "REDIRECT:RETURN_TO_OTHER_BRANCHES"
+          "next": "REDIRECT:RETURN_TO_OTHER_BRANCHES",
+          "answer_key": "HYA_Q2C.ABSENT"
         },
         {
           "value": "PRESENT",
@@ -550,7 +596,8 @@
           "next": "HYA_Q3C",
           "evidence": [
             "lateral chambers present"
-          ]
+          ],
+          "answer_key": "HYA_Q2C.PRESENT"
         }
       ]
     },
@@ -567,13 +614,15 @@
           "value": "STELLATE",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Asterocyclina"
+          "next": "GENUS:Asterocyclina",
+          "answer_key": "HYA_Q3C.STELLATE"
         },
         {
           "value": "DISCOIDAL",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "HYA_Q4C"
+          "next": "HYA_Q4C",
+          "answer_key": "HYA_Q3C.DISCOIDAL"
         }
       ]
     },
@@ -592,11 +641,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Discocyclina"
+          "next": "GENUS:Discocyclina",
+          "answer_key": "HYA_Q4C.YES"
         },
         {
           "value": "NO",
-          "next": "HYA_Q5C"
+          "next": "HYA_Q5C",
+          "answer_key": "HYA_Q4C.NO"
         }
       ]
     },
@@ -613,7 +664,8 @@
           "value": "COMPLEX",
           "label_en": "Equatorial chamberlets form the Orbitoclypeus pattern; embryonic apparatus compatible",
           "label_tr": "Ekvatoryal locacıklar Orbitoclypeus düzenini oluşturuyor; embriyonik aparat uyumlu",
-          "next": "GENUS:Orbitoclypeus"
+          "next": "GENUS:Orbitoclypeus",
+          "answer_key": "HYA_Q5C.COMPLEX"
         },
         {
           "value": "SIMPLE",
@@ -622,7 +674,8 @@
           "next": "GENUS:Nemkovella",
           "also_values": [
             "BILOCULAR"
-          ]
+          ],
+          "answer_key": "HYA_Q5C.SIMPLE"
         }
       ]
     },
@@ -637,12 +690,14 @@
         {
           "value": "COMPACT_SUBGLOBULAR",
           "label_en": "Compact/subglobular",
-          "next": "GENUS:Palaeonummulites"
+          "next": "GENUS:Palaeonummulites",
+          "answer_key": "HYA_Q8INV.COMPACT_SUBGLOBULAR"
         },
         {
           "value": "LENTICULAR",
           "label_en": "Typically lenticular",
-          "next": "GENUS:Nummulites"
+          "next": "GENUS:Nummulites",
+          "answer_key": "HYA_Q8INV.LENTICULAR"
         }
       ]
     }

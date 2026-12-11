@@ -16,14 +16,16 @@
           "label_en": "No",
           "label_tr": "Hayır",
           "next": "AGG_Q2A",
-          "annotation": "UNDIVIDED TEST"
+          "annotation": "UNDIVIDED TEST",
+          "answer_key": "AGG_Q1.ABSENT"
         },
         {
           "value": "PRESENT",
           "label_en": "Yes",
           "label_tr": "Evet",
           "next": "AGG_Q2B",
-          "annotation": "MULTICHAMBERED TEST"
+          "annotation": "MULTICHAMBERED TEST",
+          "answer_key": "AGG_Q1.PRESENT"
         }
       ]
     },
@@ -42,7 +44,8 @@
           "next": "AGG_Q3A",
           "also_values": [
             "SAC_LIKE"
-          ]
+          ],
+          "answer_key": "AGG_Q2A.GLOBULAR"
         },
         {
           "value": "TUBULAR",
@@ -51,7 +54,8 @@
           "next": "AGG_Q3B",
           "constraint": {
             "CHR_06": "UNCOILED"
-          }
+          },
+          "answer_key": "AGG_Q2A.TUBULAR_UNCOILED"
         },
         {
           "value": "TUBULAR",
@@ -60,7 +64,8 @@
           "next": "AGG_Q3C",
           "constraint": {
             "CHR_06": "!UNCOILED"
-          }
+          },
+          "answer_key": "AGG_Q2A.TUBULAR_COILED"
         }
       ]
     },
@@ -82,7 +87,8 @@
             "approximately spherical test",
             "single cavity",
             "coarse agglutinated wall"
-          ]
+          ],
+          "answer_key": "AGG_Q3A.YES"
         },
         {
           "value": "NO",
@@ -91,7 +97,8 @@
             "globular / sac-like test",
             "single cavity",
             "comparatively coherent wall"
-          ]
+          ],
+          "answer_key": "AGG_Q3A.NO"
         }
       ]
     },
@@ -108,11 +115,13 @@
       "answers": [
         {
           "value": "NO",
-          "next": "AGG_Q4A"
+          "next": "AGG_Q4A",
+          "answer_key": "AGG_Q3B.NO"
         },
         {
           "value": "YES",
-          "next": "AGG_Q4B"
+          "next": "AGG_Q4B",
+          "answer_key": "AGG_Q3B.YES"
         }
       ]
     },
@@ -129,7 +138,8 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Bathysiphon"
+          "next": "GENUS:Bathysiphon",
+          "answer_key": "AGG_Q4A.YES"
         },
         {
           "value": "NO",
@@ -138,7 +148,8 @@
             "very thin",
             "flexible",
             "irregular/flexuous"
-          ]
+          ],
+          "answer_key": "AGG_Q4A.NO"
         }
       ]
     },
@@ -155,7 +166,8 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Rhabdammina"
+          "next": "GENUS:Rhabdammina",
+          "answer_key": "AGG_Q4B.YES"
         },
         {
           "value": "NO",
@@ -164,7 +176,8 @@
             "thin",
             "irregular",
             "flexible branching/network"
-          ]
+          ],
+          "answer_key": "AGG_Q4B.NO"
         }
       ]
     },
@@ -184,7 +197,8 @@
           "evidence": [
             "regular planispiral tubular coil",
             "no true septa"
-          ]
+          ],
+          "answer_key": "AGG_Q3C.SINGLE_PLANE"
         },
         {
           "value": "CHANGING_PLANES",
@@ -195,7 +209,8 @@
             "coiling plane repeatedly changes",
             "irregular/glomospiral appearance",
             "no true septa"
-          ]
+          ],
+          "answer_key": "AGG_Q3C.CHANGING_PLANES"
         }
       ]
     },
@@ -214,12 +229,14 @@
         {
           "value": "YES",
           "next": "AGG_Q3D",
-          "annotation": "LARGE CONICAL AGGLUTINATED FORMS"
+          "annotation": "LARGE CONICAL AGGLUTINATED FORMS",
+          "answer_key": "AGG_Q2B.YES"
         },
         {
           "value": "NO",
           "next": "AGG_Q3E",
-          "annotation": "SMALL-MEDIUM MULTICHAMBERED FORMS"
+          "annotation": "SMALL-MEDIUM MULTICHAMBERED FORMS",
+          "answer_key": "AGG_Q2B.NO"
         }
       ]
     },
@@ -240,7 +257,8 @@
             "conical test",
             "relatively simple marginal chamber lumen",
             "no developed marginal exoskeletal subdivision"
-          ]
+          ],
+          "answer_key": "AGG_Q3D.ABSENT"
         },
         {
           "value": "RADIAL",
@@ -249,7 +267,8 @@
           "next": "AGG_Q4C",
           "also_values": [
             "VERTICAL"
-          ]
+          ],
+          "answer_key": "AGG_Q3D.RADIAL"
         }
       ]
     },
@@ -268,13 +287,15 @@
           "next": "GENUS:Dictyoconus",
           "also_values": [
             "RETICULATE"
-          ]
+          ],
+          "answer_key": "AGG_Q4C.LABYRINTHIC"
         },
         {
           "value": "SUBDIVIDED",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "AGG_Q5A"
+          "next": "AGG_Q5A",
+          "answer_key": "AGG_Q4C.SUBDIVIDED"
         }
       ]
     },
@@ -289,13 +310,15 @@
           "value": "SUBEPIDERMAL",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Barattolites"
+          "next": "GENUS:Barattolites",
+          "answer_key": "AGG_Q5A.SUBEPIDERMAL"
         },
         {
           "value": "OTHER",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "INDETERMINATE:LARGE_CONICAL_AGGLUTINATED"
+          "next": "INDETERMINATE:LARGE_CONICAL_AGGLUTINATED",
+          "answer_key": "AGG_Q5A.OTHER"
         }
       ],
       "routing_only": true,
@@ -313,7 +336,8 @@
           "next": "AGG_Q4D",
           "maps_to": {
             "CHR_05": "UNISERIAL"
-          }
+          },
+          "answer_key": "AGG_Q3E.UNISERIAL"
         },
         {
           "value": "PLANISPIRAL",
@@ -321,7 +345,8 @@
           "note": "Coiling observation: stored as CHR_06=PLANISPIRAL, not under CHR_05.",
           "maps_to": {
             "CHR_06": "PLANISPIRAL"
-          }
+          },
+          "answer_key": "AGG_Q3E.PLANISPIRAL"
         },
         {
           "value": "STREPTOSPIRAL",
@@ -329,40 +354,46 @@
           "next": "AGG_Q4F",
           "maps_to": {
             "CHR_06": "STREPTOSPIRAL"
-          }
+          },
+          "answer_key": "AGG_Q3E.STREPTOSPIRAL"
         },
         {
           "value": "TROCHOSPIRAL",
           "next": "AGG_Q4G",
           "maps_to": {
             "CHR_06": "TROCHOSPIRAL"
-          }
+          },
+          "answer_key": "AGG_Q3E.TROCHOSPIRAL"
         },
         {
           "value": "BISERIAL",
           "next": "AGG_Q4H",
           "maps_to": {
             "CHR_05": "BISERIAL"
-          }
+          },
+          "answer_key": "AGG_Q3E.BISERIAL"
         },
         {
           "value": "TRISERIAL",
           "next": "AGG_Q4I",
           "maps_to": {
             "CHR_05": "TRISERIAL"
-          }
+          },
+          "answer_key": "AGG_Q3E.TRISERIAL"
         },
         {
           "value": "CHANGES_DURING_GROWTH",
           "label_en": "Arrangement changes during growth",
           "label_tr": "Dizilim büyüme boyunca değişiyor",
-          "next": "AGG_Q4J"
+          "next": "AGG_Q4J",
+          "answer_key": "AGG_Q3E.CHANGES_DURING_GROWTH"
         },
         {
           "value": "FLATTENED_SIGMOID",
           "label_en": "Flattened / sigmoid serial organization",
           "label_tr": "Basık / sigmoid seri organizasyon",
-          "next": "AGG_Q4K"
+          "next": "AGG_Q4K",
+          "answer_key": "AGG_Q3E.FLATTENED_SIGMOID"
         }
       ],
       "routing_only": true
@@ -380,7 +411,8 @@
       "answers": [
         {
           "value": "YES",
-          "next": "AGG_Q5B"
+          "next": "AGG_Q5B",
+          "answer_key": "AGG_Q4D.YES"
         },
         {
           "value": "NO",
@@ -388,7 +420,8 @@
           "evidence": [
             "irregular elongate uniserial chambers",
             "direct chamber-to-chamber connections"
-          ]
+          ],
+          "answer_key": "AGG_Q4D.NO"
         }
       ]
     },
@@ -405,11 +438,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Hormosina"
+          "next": "GENUS:Hormosina",
+          "answer_key": "AGG_Q5B.YES"
         },
         {
           "value": "NO",
-          "next": "AGG_Q6A"
+          "next": "AGG_Q6A",
+          "answer_key": "AGG_Q5B.NO"
         }
       ]
     },
@@ -426,11 +461,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Caudammina"
+          "next": "GENUS:Caudammina",
+          "answer_key": "AGG_Q6A.YES"
         },
         {
           "value": "NO",
-          "next": "GENUS:Reophax"
+          "next": "GENUS:Reophax",
+          "answer_key": "AGG_Q6A.NO"
         }
       ]
     },
@@ -446,7 +483,8 @@
           "value": "ABSENT",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "AGG_Q5C"
+          "next": "AGG_Q5C",
+          "answer_key": "AGG_Q4E.ABSENT"
         },
         {
           "value": "PRESENT",
@@ -456,7 +494,8 @@
           "evidence": [
             "secondary internal compartments",
             "reticulate/labyrinthic architecture"
-          ]
+          ],
+          "answer_key": "AGG_Q4E.PRESENT"
         }
       ]
     },
@@ -472,7 +511,8 @@
           "value": "NONE",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Haplophragmoides"
+          "next": "GENUS:Haplophragmoides",
+          "answer_key": "AGG_Q5C.NONE"
         },
         {
           "value": "PLANISPIRAL_TO_UNISERIAL",
@@ -481,7 +521,8 @@
           "next": "GENUS:Ammobaculites",
           "evidence": [
             "later chambers become uncoiled/uniserial"
-          ]
+          ],
+          "answer_key": "AGG_Q5C.PLANISPIRAL_TO_UNISERIAL"
         }
       ]
     },
@@ -495,12 +536,14 @@
         {
           "value": "NONE",
           "label_en": "Remains coiled",
-          "next": "GENUS:Recurvoides"
+          "next": "GENUS:Recurvoides",
+          "answer_key": "AGG_Q4F.NONE"
         },
         {
           "value": "COILED_TO_SERIAL",
           "label_en": "Serial adult stage",
-          "next": "GENUS:Karrerulina"
+          "next": "GENUS:Karrerulina",
+          "answer_key": "AGG_Q4F.COILED_TO_SERIAL"
         }
       ],
       "chr_id": "CHR_09"
@@ -520,11 +563,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Trochammina"
+          "next": "GENUS:Trochammina",
+          "answer_key": "AGG_Q4G.YES"
         },
         {
           "value": "NO",
-          "next": "AGG_Q5D"
+          "next": "AGG_Q5D",
+          "answer_key": "AGG_Q4G.NO"
         }
       ]
     },
@@ -540,13 +585,15 @@
           "value": "COILED_TO_SERIAL",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Karrerulina"
+          "next": "GENUS:Karrerulina",
+          "answer_key": "AGG_Q5D.COILED_TO_SERIAL"
         },
         {
           "value": "NONE",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "INDETERMINATE:TROCHOSPIRAL_AGGLUTINATED"
+          "next": "INDETERMINATE:TROCHOSPIRAL_AGGLUTINATED",
+          "answer_key": "AGG_Q5D.NONE"
         }
       ]
     },
@@ -562,13 +609,15 @@
           "value": "NONE",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Textularia"
+          "next": "GENUS:Textularia",
+          "answer_key": "AGG_Q4H.NONE"
         },
         {
           "value": "*",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "AGG_Q5E"
+          "next": "AGG_Q5E",
+          "answer_key": "AGG_Q4H.WILDCARD"
         }
       ]
     },
@@ -583,13 +632,15 @@
           "value": "PLANISPIRAL_TO_BISERIAL",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Spiroplectammina"
+          "next": "GENUS:Spiroplectammina",
+          "answer_key": "AGG_Q5E.PLANISPIRAL_TO_BISERIAL"
         },
         {
           "value": "*",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "AGG_Q6B"
+          "next": "AGG_Q6B",
+          "answer_key": "AGG_Q5E.WILDCARD"
         }
       ],
       "routing_only": true,
@@ -606,13 +657,15 @@
           "value": "TRISERIAL_TO_BISERIAL",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "AGG_Q7A"
+          "next": "AGG_Q7A",
+          "answer_key": "AGG_Q6B.TRISERIAL_TO_BISERIAL"
         },
         {
           "value": "*",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "INDETERMINATE:BISERIAL_AGGLUTINATED"
+          "next": "INDETERMINATE:BISERIAL_AGGLUTINATED",
+          "answer_key": "AGG_Q6B.WILDCARD"
         }
       ],
       "routing_only": true,
@@ -630,7 +683,8 @@
           "value": "ELONGATE",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Gaudryina"
+          "next": "GENUS:Gaudryina",
+          "answer_key": "AGG_Q7A.ELONGATE"
         },
         {
           "value": "CONICAL",
@@ -639,7 +693,8 @@
           "next": "GENUS:Dorothia",
           "evidence": [
             "robust/tapering/conical test"
-          ]
+          ],
+          "answer_key": "AGG_Q7A.CONICAL"
         }
       ]
     },
@@ -656,13 +711,15 @@
           "label_en": "Yes",
           "label_tr": "Evet",
           "next": "REDIRECT:CHECK_KARRERULINA_RELATED",
-          "annotation": "CHECK KARRERULINA / RELATED SERIAL MORPHOLOGY"
+          "annotation": "CHECK KARRERULINA / RELATED SERIAL MORPHOLOGY",
+          "answer_key": "AGG_Q4I.NONE"
         },
         {
           "value": "*",
           "label_en": "No",
           "label_tr": "Hayır",
-          "next": "AGG_Q5F"
+          "next": "AGG_Q5F",
+          "answer_key": "AGG_Q4I.WILDCARD"
         }
       ]
     },
@@ -676,12 +733,14 @@
         {
           "value": "TRISERIAL_TO_BISERIAL",
           "label_en": "Biserial",
-          "next": "AGG_Q6C"
+          "next": "AGG_Q6C",
+          "answer_key": "AGG_Q5F.TRISERIAL_TO_BISERIAL"
         },
         {
           "value": "TRISERIAL_TO_UNISERIAL",
           "label_en": "Uniserial",
-          "next": "GENUS:Clavulina"
+          "next": "GENUS:Clavulina",
+          "answer_key": "AGG_Q5F.TRISERIAL_TO_UNISERIAL"
         }
       ],
       "routing_only": true,
@@ -699,13 +758,15 @@
           "value": "ELONGATE",
           "label_en": "Yes",
           "label_tr": "Evet",
-          "next": "GENUS:Gaudryina"
+          "next": "GENUS:Gaudryina",
+          "answer_key": "AGG_Q6C.ELONGATE"
         },
         {
           "value": "CONICAL",
           "label_en": "No, robust/tapering",
           "label_tr": "Hayır, sağlam/konikleşen",
-          "next": "GENUS:Dorothia"
+          "next": "GENUS:Dorothia",
+          "answer_key": "AGG_Q6C.CONICAL"
         }
       ]
     },
@@ -719,24 +780,29 @@
       "answers": [
         {
           "value": "PLANISPIRAL_TO_UNISERIAL",
-          "next": "GENUS:Ammobaculites"
+          "next": "GENUS:Ammobaculites",
+          "answer_key": "AGG_Q4J.PLANISPIRAL_TO_UNISERIAL"
         },
         {
           "value": "PLANISPIRAL_TO_BISERIAL",
-          "next": "GENUS:Spiroplectammina"
+          "next": "GENUS:Spiroplectammina",
+          "answer_key": "AGG_Q4J.PLANISPIRAL_TO_BISERIAL"
         },
         {
           "value": "TRISERIAL_TO_BISERIAL",
-          "next": "AGG_Q6C"
+          "next": "AGG_Q6C",
+          "answer_key": "AGG_Q4J.TRISERIAL_TO_BISERIAL"
         },
         {
           "value": "TRISERIAL_TO_UNISERIAL",
-          "next": "GENUS:Clavulina"
+          "next": "GENUS:Clavulina",
+          "answer_key": "AGG_Q4J.TRISERIAL_TO_UNISERIAL"
         },
         {
           "value": "COILED_TO_SERIAL",
           "label_en": "Early coiled/triserial to distinct elongate serial adult",
-          "next": "GENUS:Karrerulina"
+          "next": "GENUS:Karrerulina",
+          "answer_key": "AGG_Q4J.COILED_TO_SERIAL"
         }
       ]
     },
@@ -754,11 +820,13 @@
       "answers": [
         {
           "value": "YES",
-          "next": "GENUS:Rzehakina"
+          "next": "GENUS:Rzehakina",
+          "answer_key": "AGG_Q4K.YES"
         },
         {
           "value": "NO",
-          "next": "REDIRECT:RETURN_TO_BISERIAL_BRANCH"
+          "next": "REDIRECT:RETURN_TO_BISERIAL_BRANCH",
+          "answer_key": "AGG_Q4K.NO"
         }
       ]
     }

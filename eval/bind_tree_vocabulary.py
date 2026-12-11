@@ -5,10 +5,10 @@ the earlier observation, rather than overwriting it with a different construct.
 The change log identifies remaining text that cannot safely be mapped.
 """
 from pathlib import Path
-import json,copy
+import json,copy,os
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'eval/archive/pre_v32_20261112/api/data'
-OUT=ROOT/'eval/results/v32'
+OUT=ROOT/'eval/results'/os.environ.get('FORAM_EVAL_RELEASE','v33')
 def read(p):return json.loads(p.read_text('utf-8'))
 def save(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
@@ -102,7 +102,7 @@ def main():
     repeated={'AGG_Q4F','AGG_Q5A','AGG_Q5E','AGG_Q5F','AGG_Q6B','PORC_Q4A3','PORC_Q4B3','PORC_Q4BF','HYA_Q4A','HYA_Q6BT','HYA_Q7B'}
     for module in ['agglutinated','porcelaneous','hyaline']:
         tree=read(BASE/f'decision_tree_{module}.json');nodes={n['id']:n for n in tree['nodes']}
-        for nid in repeated.intersection(nodes):
+        for nid in sorted(repeated.intersection(nodes)):
             n=nodes[nid];prior=n.pop('chr_id',None);n['type']='routing';n['routing_only']=True;n['refines_character']=prior
             for answer in n['answers']:answer.pop('maps_to',None)
             log.append({'kind':'routing_refinement','node':nid,'former_character':prior,'reason':'Refinement concerns a different qualifier; preserve the earlier scalar observation. No evidence inferred from routing or leaf identity.'})
@@ -145,6 +145,23 @@ def main():
               'answers':[{'value':'COMPACT_SUBGLOBULAR','label_en':'Compact/subglobular','next':'GENUS:Palaeonummulites'},
                          {'value':'LENTICULAR','label_en':'Typically lenticular','next':'GENUS:Nummulites'}]})
             log.append({'kind':'reroute','genus':'Palaeonummulites','reason':'Move the involute genus to the observed INVOLUTE branch; do not overwrite a semi-involute observation using the leaf label.'})
+        # Assign unique, stable answer_key to every answer within each question
+        # without modifying controlled value or constraint fields.
+        explicit_keys={
+          ('AGG_Q2A','TUBULAR','AGG_Q3B'):'AGG_Q2A.TUBULAR_UNCOILED',
+          ('AGG_Q2A','TUBULAR','AGG_Q3C'):'AGG_Q2A.TUBULAR_COILED',
+        }
+        for n in tree['nodes']:
+            seen_keys=set()
+            for a in n['answers']:
+                val=a['value']
+                key=explicit_keys.get((n['id'],val,a['next']))
+                if not key:
+                    suffix='WILDCARD' if val=='*' else val
+                    key=f"{n['id']}.{suffix}"
+                assert key not in seen_keys,(n['id'],key,a)
+                seen_keys.add(key)
+                a['answer_key']=key
         save(ROOT/f'api/data/decision_tree_{module}.json',tree)
     missing=sorted({r['genus'] for r in rules if not any(x['genus']==r['genus'] and x['level']=='D' and any(m.get('value') for m in x['mappings']) for x in rules)})
     save(OUT/'vocabulary_tree_repairs.json',{'basis':'v31 masters; no external expert approval or test-label optimization','changes':log,'genera_without_scored_D':missing,

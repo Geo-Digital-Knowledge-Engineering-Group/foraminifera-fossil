@@ -36,6 +36,15 @@ const renderText = (str, lang) => {
   return <span dangerouslySetInnerHTML={{ __html: clean.replace(/\*(.*?)\*/g, '<em>$1</em>') }} />;
 };
 
+const getAnswerLabel = (answer, lang, t) => {
+  let label = lang === 'tr'
+    ? (answer.labelTr || answer.labelEn || answer.value || answer.code)
+    : (answer.labelEn || answer.value || answer.code);
+  if (answer.value === 'YES') label = t("taxon.yes");
+  if (answer.value === 'NO') label = t("taxon.no");
+  return label;
+};
+
 // ─── STATUS / LEVEL META ────────────────────────────────────────────────────
 const getStatusMeta = (t) => ({
   CONFIRMED_GENUS:          { label: t("status.confirmed"),      color: "var(--ms-success)",      bg: "var(--ms-success-bg)" },
@@ -180,7 +189,7 @@ function WizardMode({ onBack, onSwitchMode }) {
     setStack((s) => [...s, { current, result }]);
 
     const qText = lang === 'tr' ? (current.node?.textTr || "Kavkı bileşimi nedir?") : (current.node?.textEn || "What is the test composition?");
-    const aLabel = lang === 'tr' ? (answer.labelTr || answer.value || answer.code) : (answer.labelEn || answer.value || answer.code);
+    const aLabel = getAnswerLabel(answer, lang, t);
 
     try {
       // ── Step A: CHR_01 composition chosen → fetch module entry question ──
@@ -197,14 +206,18 @@ function WizardMode({ onBack, onSwitchMode }) {
         return;
       }
 
-      // ── Step B: Normal question → walk ANSWER edge ───────────────────────
+      // ── Step B: Normal question → walk ANSWER edge by answerKey ──────────
+      const requestBody = answer.answerKey
+        ? { nodeId: current.node.id, answerKey: answer.answerKey }
+        : { nodeId: current.node.id, answerValue: answer.value };
       const res  = await fetch(`${API}/question`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nodeId: current.node.id, answerValue: answer.value }),
+        body: JSON.stringify(requestBody),
       });
       const data = await res.json();
       if (!res.ok || data.success === false) throw new Error(data.error || "Sunucu hatası");
       
+      // Always record the label of the answer the user selected, never a server-returned edge label.
       setCrumbs((c) => [...c, { q: qText, a: aLabel }]);
 
       if (data.nodeType === "genus" || data.nodeType === "outcome") {
@@ -351,14 +364,9 @@ function QuestionCard({ current, onAnswer, onBack }) {
 
       <div className="answer-grid">
         {answers.map((a, i) => (
-          <button key={i} className="answer-btn" onClick={() => onAnswer(a)}>
+          <button key={a.answerKey || a.code || a.value || i} className="answer-btn" onClick={() => onAnswer(a)}>
             <span className="answer-label">
-              {(() => {
-                let label = lang === 'tr' ? (a.labelTr || a.value || a.code) : (a.labelEn || a.value || a.code);
-                if (a.value === 'YES') label = t("taxon.yes");
-                if (a.value === 'NO') label = t("taxon.no");
-                return label;
-              })()}
+              {getAnswerLabel(a, lang, t)}
             </span>
             {a.nextType === "genus"   && <span className="answer-tag genus-tag">→ Genus</span>}
             {a.nextType === "outcome" && <span className="answer-tag outcome-tag">→ Outcome</span>}
