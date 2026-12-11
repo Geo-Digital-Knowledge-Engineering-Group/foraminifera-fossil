@@ -27,6 +27,9 @@ Module._resolveFilename = function (request, parent, isMain, options) {
   return originalResolveFilename.call(this, request, parent, isMain, options);
 };
 
+// Configurable mock Neo4j cache store for lookupTaxon tests
+const mockCacheStore = new Map();
+
 // Pre-populate require cache with mock
 require.cache["__mock_neo4j__"] = {
   id: "__mock_neo4j__",
@@ -34,7 +37,29 @@ require.cache["__mock_neo4j__"] = {
   loaded: true,
   exports: {
     getSession: () => ({
-      run: async () => ({ records: [] }),
+      run: async (cypher, params = {}) => {
+        if (cypher.includes("MATCH (wc:WormsCache")) {
+          const entry = mockCacheStore.get(params.key);
+          if (!entry) return { records: [] };
+          return {
+            records: [
+              {
+                get: () => ({ properties: entry }),
+              },
+            ],
+          };
+        }
+        if (cypher.includes("MERGE (wc:WormsCache")) {
+          mockCacheStore.set(params.key, {
+            key: params.key,
+            data: params.data,
+            cachedAt: params.cachedAt,
+            cacheVersion: params.cacheVersion,
+          });
+          return { records: [] };
+        }
+        return { records: [] };
+      },
       close: async () => {},
     }),
     driver: {
@@ -48,10 +73,12 @@ require.cache["__mock_neo4j__"] = {
 
 // Now we can safely require wormsService
 const {
+  lookupTaxon,
   normalizeBool,
   extractClassification,
   extractFunctionalGroups,
   isForaminiferRecord,
+  CACHE_VERSION,
 } = require("../src/services/wormsService");
 
 // Restore original _resolveFilename
@@ -394,5 +421,198 @@ describe("WoRMS timeout fallback behavior", () => {
     assert.ok(result.taxonomy !== null);
     assert.equal(result.taxonomy.genus, "Alveolina");
     assert.ok(result.warnings.some((w) => w.includes("önbellek")));
+  });
+});
+
+describe("Görev 4: WoRMS extant_only=false, 204 no-content, unaccepted synonyms, Idalina, and cache invalidation", () => {
+  async function withMockFetch(handler, fn) {
+    const origFetch = global.fetch;
+    global.fetch = handler;
+    try {
+      return await fn();
+    } finally {
+      global.fetch = origFetch;
+      mockCacheStore.clear();
+    }
+  }
+
+  it("includes extant_only=false in AphiaRecordsByName query and resolves fossil Idalina (AphiaID 520932) while rejecting molluscan homonym (761200)", async () => {
+    const requestedUrls = [];
+    await withMockFetch(
+      async (url) => {
+        requestedUrls.push(String(url));
+        if (String(url).includes("/AphiaRecordsByName/Idalina")) {
+          assert.ok(String(url).includes("extant_only=false"), `Missing extant_only=false in URL: ${url}`);
+          return {
+            ok: true,
+            status: 200,
+            json: async () => [
+              {
+                AphiaID: 761200,
+                scientificname: "Idalina",
+                status: "unaccepted",
+                phylum: "Mollusca",
+                class: "Gastropoda",
+                valid_AphiaID: 138042,
+                valid_name: "Okenia",
+              },
+              {
+                AphiaID: 520932,
+                scientificname: "Idalina",
+                rank: "Genus",
+                status: "accepted",
+                phylum: "Foraminifera",
+                class: "Tubothalamea",
+                valid_AphiaID: 520932,
+                valid_name: "Idalina",
+                isMarine: 1,
+                isExtinct: 1,
+                url: "https://www.marinespecies.org/aphia.php?p=taxdetails&id=520932",
+              },
+            ],
+          };
+        }
+        if (String(url).includes("/AphiaClassificationByAphiaID/520932")) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              rank: "Order",
+              scientificname: "Miliolida",
+              child: { rank: "Family", scientificname: "Hauerinidae", child: { rank: "Genus", scientificname: "Idalina", child: null } },
+            }),
+          };
+        }
+        if (String(url).includes("/AphiaAttributesByAphiaID/520932")) {
+          return { ok: true, status: 204 };
+        }
+        return { ok: false, status: 404 };
+      },
+      async () => {
+        const res = await lookupTaxon("Idalina");
+        assert.equal(res.availability.worms, "live");
+        assert.equal(res.taxonomy.aphiaId, 520932);
+        assert.equal(res.taxonomy.status, "accepted");
+        assert.equal(res.taxonomy.genus, "Idalina");
+        assert.equal(res.wormsEnvironment.extinct, true);
+        assert.ok(requestedUrls.some((u) => u.includes("extant_only=false")));
+      }
+    );
+  });
+
+  it("handles HTTP 204 (No Content) as not_found (e.g. Chordoperculinoides, Pyrgoina)", async () => {
+    await withMockFetch(
+      async (url) => {
+        assert.ok(String(url).includes("extant_only=false"));
+        return { ok: true, status: 204 };
+      },
+      async () => {
+        const res = await lookupTaxon("Chordoperculinoides");
+        assert.equal(res.availability.worms, "not_found");
+        assert.equal(res.taxonomy, null);
+        assert.equal(res.wormsEnvironment, null);
+      }
+    );
+  });
+
+  it("exposes status, acceptedName/acceptedAphiaId, and valid_name/valid_AphiaID for unaccepted synonyms", async () => {
+    await withMockFetch(
+      async (url) => {
+        if (String(url).includes("/AphiaRecordsByName/Planocamerinoides")) {
+          assert.ok(String(url).includes("extant_only=false"));
+          return {
+            ok: true,
+            status: 200,
+            json: async () => [
+              {
+                AphiaID: 848836,
+                scientificname: "Planocamerinoides",
+                rank: "Genus",
+                status: "unaccepted",
+                phylum: "Foraminifera",
+                class: "Globothalamea",
+                valid_AphiaID: 520941,
+                valid_name: "Nummulites",
+                isMarine: 1,
+                isExtinct: 1,
+              },
+            ],
+          };
+        }
+        if (String(url).includes("/AphiaClassificationByAphiaID/520941")) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              rank: "Order",
+              scientificname: "Rotaliida",
+              child: { rank: "Family", scientificname: "Nummulitidae", child: { rank: "Genus", scientificname: "Nummulites", child: null } },
+            }),
+          };
+        }
+        if (String(url).includes("/AphiaAttributesByAphiaID/520941")) {
+          return { ok: true, status: 204 };
+        }
+        return { ok: false, status: 404 };
+      },
+      async () => {
+        const res = await lookupTaxon("Planocamerinoides");
+        assert.equal(res.availability.worms, "live");
+        assert.equal(res.taxonomy.status, "unaccepted");
+        assert.equal(res.taxonomy.aphiaId, 848836);
+        assert.equal(res.taxonomy.acceptedName, "Nummulites");
+        assert.equal(res.taxonomy.acceptedAphiaId, 520941);
+        assert.equal(res.taxonomy.valid_name, "Nummulites");
+        assert.equal(res.taxonomy.valid_AphiaID, 520941);
+      }
+    );
+  });
+
+  it("invalidates legacy pre-v33 cached not_found entries that lack current cacheVersion", async () => {
+    assert.ok(CACHE_VERSION, "wormsService must export a CACHE_VERSION");
+    mockCacheStore.set("lacazinella", {
+      key: "lacazinella",
+      data: JSON.stringify({ taxonomy: null, wormsEnvironment: null, availability: { worms: "not_found" }, warnings: [] }),
+      cachedAt: Date.now(),
+      // pre-v33 cache entry had no cacheVersion
+    });
+
+    let liveFetchCalled = false;
+    await withMockFetch(
+      async (url) => {
+        if (String(url).includes("/AphiaRecordsByName/Lacazinella")) {
+          liveFetchCalled = true;
+          return {
+            ok: true,
+            status: 200,
+            json: async () => [
+              {
+                AphiaID: 721562,
+                scientificname: "Lacazinella",
+                rank: "Genus",
+                status: "accepted",
+                phylum: "Foraminifera",
+                class: "Tubothalamea",
+                valid_AphiaID: 721562,
+                valid_name: "Lacazinella",
+                isMarine: 1,
+                isExtinct: 1,
+              },
+            ],
+          };
+        }
+        if (String(url).includes("/AphiaClassificationByAphiaID/721562")) {
+          return { ok: true, status: 200, json: async () => ({ rank: "Genus", scientificname: "Lacazinella", child: null }) };
+        }
+        return { ok: true, status: 204 };
+      },
+      async () => {
+        const res = await lookupTaxon("Lacazinella");
+        assert.equal(liveFetchCalled, true, "Legacy cache entry without current cacheVersion must be invalidated");
+        assert.equal(res.availability.worms, "live");
+        assert.equal(res.taxonomy.aphiaId, 721562);
+        assert.equal(mockCacheStore.get("lacazinella").cacheVersion, CACHE_VERSION);
+      }
+    );
   });
 });

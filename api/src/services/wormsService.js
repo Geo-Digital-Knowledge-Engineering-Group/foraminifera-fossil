@@ -16,6 +16,7 @@ const BASE_URL = process.env.WORMS_BASE_URL || "https://www.marinespecies.org/re
 const TIMEOUT_MS = parseInt(process.env.WORMS_TIMEOUT, 10) || 3000;
 const CACHE_DAYS = parseInt(process.env.WORMS_CACHE_DAYS, 10) || 7;
 const CACHE_MS = CACHE_DAYS * 24 * 60 * 60 * 1000;
+const CACHE_VERSION = "v33_extant_false";
 
 // ── In-flight request deduplication ───────────────────────────────────────
 const inflightMap = new Map();
@@ -103,6 +104,9 @@ async function getCachedResult(normalizedName) {
     if (result.records.length === 0) return null;
 
     const props = result.records[0].get("wc").properties;
+    // Invalidate any pre-v33 cached records created before extant_only=false.
+    if (props.cacheVersion !== CACHE_VERSION) return null;
+
     const cachedAt = typeof props.cachedAt === "object" && props.cachedAt.toNumber
       ? props.cachedAt.toNumber()
       : Number(props.cachedAt);
@@ -124,11 +128,12 @@ async function setCachedResult(normalizedName, data) {
   try {
     await session.run(
       `MERGE (wc:WormsCache {key: $key})
-       SET wc.data = $data, wc.cachedAt = $cachedAt`,
+       SET wc.data = $data, wc.cachedAt = $cachedAt, wc.cacheVersion = $cacheVersion`,
       {
         key: normalizedName,
         data: JSON.stringify(data),
         cachedAt: Date.now(),
+        cacheVersion: CACHE_VERSION,
       }
     );
   } finally {
@@ -140,11 +145,12 @@ async function setCachedResult(normalizedName, data) {
 
 /**
  * Search WoRMS by scientific name.
+ * Includes extant_only=false so extinct Paleocene–Eocene fossil genera are returned.
  * Returns the best match AphiaRecord, preferring accepted exact matches.
  */
 async function searchByName(scientificName) {
   const encoded = encodeURIComponent(scientificName);
-  const url = `${BASE_URL}/AphiaRecordsByName/${encoded}?like=false&marine_only=false`;
+  const url = `${BASE_URL}/AphiaRecordsByName/${encoded}?like=false&marine_only=false&extant_only=false`;
 
   const res = await fetchWithTimeout(url, TIMEOUT_MS);
   if (res.status === 204 || res.status === 404) return null;
@@ -179,6 +185,7 @@ function isForaminiferRecord(record) {
 async function getClassification(aphiaId) {
   const url = `${BASE_URL}/AphiaClassificationByAphiaID/${aphiaId}`;
   const res = await fetchWithTimeout(url, TIMEOUT_MS);
+  if (res.status === 204 || res.status === 404) return null;
   if (!res.ok) throw new Error(`WoRMS classification failed: ${res.status}`);
   return res.json();
 }
@@ -189,6 +196,7 @@ async function getClassification(aphiaId) {
 async function getAttributes(aphiaId) {
   const url = `${BASE_URL}/AphiaAttributesByAphiaID/${aphiaId}?include_inherited=true`;
   const res = await fetchWithTimeout(url, TIMEOUT_MS);
+  if (res.status === 204 || res.status === 404) return null;
   if (!res.ok) throw new Error(`WoRMS attributes failed: ${res.status}`);
   return res.json();
 }
@@ -281,6 +289,8 @@ async function _doLookup(scientificName, normalizedName) {
       aphiaId: queriedAphiaId,
       acceptedName: !isAccepted ? (record.valid_name || null) : null,
       acceptedAphiaId: !isAccepted ? (record.valid_AphiaID || null) : null,
+      valid_name: record.valid_name || null,
+      valid_AphiaID: record.valid_AphiaID || null,
       source: "WoRMS",
       sourceUrl: record.url || (queriedAphiaId ? `https://www.marinespecies.org/aphia.php?p=taxdetails&id=${queriedAphiaId}` : null),
     };
@@ -328,6 +338,8 @@ async function _doLookup(scientificName, normalizedName) {
 
 module.exports = {
   lookupTaxon,
+  searchByName,
+  CACHE_VERSION,
   // Exported for testing
   normalizeBool,
   extractClassification,
