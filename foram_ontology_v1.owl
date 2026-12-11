@@ -3852,9 +3852,6 @@
     <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Borelis DIAGNOSTIC #1</rdfs:label>
     <ruleText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Main chamberlets accompanied by smaller secondary chamberlets/tier</ruleText>
     <matchMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ALL</matchMode>
-    <refersToCharacter rdf:resource="#CHR_11" />
-    <suggestedCharacterValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CHR_11=PRESENT</suggestedCharacterValue>
-    <mappingConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CHR_11:MEDIUM</mappingConfidence>
   </owl:NamedIndividual>
   <owl:NamedIndividual rdf:about="#Borelis_D2">
     <rdf:type rdf:resource="#RuleItem" />

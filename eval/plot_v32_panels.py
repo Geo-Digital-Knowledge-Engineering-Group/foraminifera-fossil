@@ -6,7 +6,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
-DEST=ROOT/'client/src/assets/scs/revision_v32'
+DEST=ROOT/'client/src/assets/scs'/f'revision_{RELEASE}'
 COHORTS=['Additional articles','KB reference book (overlap)']
 def save(fig,name):
     fig.savefig(DEST/(name+'.png'),dpi=450,bbox_inches='tight');fig.savefig(DEST/(name+'.pdf'),bbox_inches='tight');plt.close(fig)
@@ -64,11 +64,11 @@ def main():
         ax.set(xticks=x,xticklabels=['CONF.','PROB.','CAND.','INDET.','NO MATCH'],ylim=(0,110),title=cohort);ax.tick_params(axis='x',labelsize=7);ax.grid(axis='y',alpha=.15)
     axes[0].set_ylabel('Panel frequency or agreement (%)');axes[1].legend(fontsize=7);fig.tight_layout();save(fig,'Figure_7_Confidence_State_Agreement')
     write('figure_5_7_plotted_data.json',plotted)
-    (DEST/'Figure_5_7_Captions_EN.md').write_text('''Figure 5. Tie-fractional Acc@1 and Acc@3 by neutral-observation fraction in the corrected v32 replay of 150 archived, unreviewed VLM panels. The fraction counts NOT_OBSERVABLE/UNCERTAIN among CHR_01–CHR_20 and excludes CHR_21. Bins have width 0.1; n labels give panel counts. Intervals use 2,000 source/section-cluster bootstrap resamples (seed 20261111); intervals are omitted when a bin contains fewer than two clusters. This is descriptive development-set analysis.
+    (DEST/'Figure_5_7_Captions_EN.md').write_text(f'''Figure 5. Tie-fractional Acc@1 and Acc@3 by neutral-observation fraction in the corrected {RELEASE} replay of 150 archived, unreviewed VLM panels. The fraction counts NOT_OBSERVABLE/UNCERTAIN among CHR_01–CHR_20 and excludes CHR_21. Bins have width 0.1; n labels give panel counts. Intervals use 2,000 source/section-cluster bootstrap resamples (seed 20261111); intervals are omitted when a bin contains fewer than two clusters. This is descriptive development-set analysis.
 
 Figure 6. Published reference genus versus displayed first output or abstention, separated by source cohort. Integers are panel counts and shading gives the percentage within the published reference genus. Framed cells indicate matching genus labels. Displayed first outputs use deterministic tie order; the agreement metrics elsewhere use fractional score ties.
 
-Figure 7. Output frequency (white) and conditional tie-fractional top-one agreement (gray), with 95% source/section-cluster bootstrap intervals, for the corrected v32 replay. Precision is N/A for abstentions and empty states; a missing interval also reflects fewer than two source clusters. Confidence labels are not calibrated probabilities.
+Figure 7. Output frequency (white) and conditional tie-fractional top-one agreement (gray), with 95% source/section-cluster bootstrap intervals, for the corrected {RELEASE} replay. Precision is N/A for abstentions and empty states; a missing interval also reflects fewer than two source clusters. Confidence labels are not calibrated probabilities.
 ''',encoding='utf-8')
     print('Figures 5-7: 450 dpi PNG and vector PDF, with archived plotted data.')
 

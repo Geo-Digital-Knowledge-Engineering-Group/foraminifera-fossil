@@ -2,7 +2,7 @@
 from evaluation_common import *
 import statistics, random, subprocess
 
-DELIVERY=ROOT/'client/src/assets/scs'/('revision_v32' if V32 else 'revision_v28')
+DELIVERY=ROOT/'client/src/assets/scs'/(f'revision_{RELEASE}' if V32 else 'revision_v28')
 
 def interval(cases,values,seed=20261111):
     clusters=collections.defaultdict(list)

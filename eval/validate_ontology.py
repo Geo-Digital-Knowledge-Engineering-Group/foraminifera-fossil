@@ -6,7 +6,11 @@ import owlready2 as owl
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    java=shutil.which('java')
+    java=os.environ.get('JAVA_EXE')
+    if not java and os.environ.get('JAVA_HOME'):
+        for cand in [Path(os.environ['JAVA_HOME'])/'bin/java.exe', Path(os.environ['JAVA_HOME'])/'bin/java']:
+            if cand.exists(): java=str(cand); break
+    if not java: java=shutil.which('java')
     if not java:
         candidates=list((Path(os.environ.get('LOCALAPPDATA',''))/'Programs/Neo4j Desktop 2/resources/offline/runtime').glob('*/bin/java.exe'))
         if candidates:java=str(sorted(candidates)[-1])
@@ -38,7 +42,10 @@ def main():
     rules=json.loads((ROOT/'api/data/rule_chr_mapping.json').read_text('utf-8'))
     assert all(len(set(c['values']))>=2 for c in data)
     assert all(r['level'] in ['M','D','S','C'] for r in rules)
-    (ROOT/'eval/results'/('v32' if os.environ.get('FORAM_EVAL_RELEASE')=='v32' else 'revision')/'ontology_validation.json').write_text(json.dumps({'reasoner':'HermiT via Owlready2','java':java,
+    rel=os.environ.get('FORAM_EVAL_RELEASE','v33')
+    out_dir=ROOT/'eval/results'/(rel if rel in ('v32','v33') else 'revision')
+    out_dir.mkdir(parents=True,exist_ok=True)
+    (out_dir/'ontology_validation.json').write_text(json.dumps({'reasoner':'HermiT via Owlready2','java':java,
         'probes':results,'closed_world_json_cardinality_checks_passed':True,
         'note':'Negative controls are isolated in-memory worlds. Missing OWL assertions alone do not establish inconsistency under open-world semantics.'},indent=2)+'\n',encoding='utf-8')
 

@@ -1,0 +1,38 @@
+{
+  "reasoner": "HermiT via Owlready2",
+  "java": "C:\\Users\\matis\\.gemini\\antigravity\\brain\\326daf75-a551-44ff-a905-0f10a9ddb2c8\\scratch\\tools\\jdk\\jdk-21.0.13.1+2\\bin\\java.exe",
+  "probes": [
+    {
+      "probe": "base",
+      "consistent": true,
+      "expected_consistent": true,
+      "unsatisfiable_named_classes": []
+    },
+    {
+      "probe": "disjoint_category",
+      "consistent": false,
+      "expected_consistent": false,
+      "unsatisfiable_named_classes": null
+    },
+    {
+      "probe": "two_distinct_modules",
+      "consistent": false,
+      "expected_consistent": false,
+      "unsatisfiable_named_classes": null
+    },
+    {
+      "probe": "invalid_evidence_level",
+      "consistent": false,
+      "expected_consistent": false,
+      "unsatisfiable_named_classes": null
+    },
+    {
+      "probe": "min2_vs_max1",
+      "consistent": false,
+      "expected_consistent": false,
+      "unsatisfiable_named_classes": null
+    }
+  ],
+  "closed_world_json_cardinality_checks_passed": true,
+  "note": "Negative controls are isolated in-memory worlds. Missing OWL assertions alone do not establish inconsistency under open-world semantics."
+}

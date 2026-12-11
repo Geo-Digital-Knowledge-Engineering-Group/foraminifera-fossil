@@ -113,6 +113,7 @@ def main():
       'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),
       'semantics':'OWL open-world restrictions are not closed-world data validation. The JSON cardinality checks run separately.',
       'specification':'https://www.w3.org/TR/owl2-syntax/'}
-    p=ROOT/'eval/results'/('v32' if os.environ.get('FORAM_EVAL_RELEASE')=='v32' else 'revision')/'ontology_metrics.json';p.parent.mkdir(exist_ok=True,parents=True);p.write_text(json.dumps(stats,indent=2)+'\n',encoding='utf-8')
+    rel=os.environ.get('FORAM_EVAL_RELEASE','v33')
+    p=ROOT/'eval/results'/(rel if rel in ('v32','v33') else 'revision')/'ontology_metrics.json';p.parent.mkdir(exist_ok=True,parents=True);p.write_text(json.dumps(stats,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(stats,indent=2))
 if __name__=='__main__':main()

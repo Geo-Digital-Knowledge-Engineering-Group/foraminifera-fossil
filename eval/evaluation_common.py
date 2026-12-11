@@ -3,8 +3,9 @@ from pathlib import Path
 import json, subprocess, csv, collections, random, hashlib,os
 
 ROOT=Path(__file__).resolve().parents[1]
-V32=os.environ.get('FORAM_EVAL_RELEASE')=='v32'
-OUT=ROOT/'eval/results'/('v32' if V32 else 'revision')
+RELEASE=os.environ.get('FORAM_EVAL_RELEASE','v33')
+V32=RELEASE in ('v32','v33')
+OUT=ROOT/'eval/results'/(RELEASE if V32 else 'revision')
 PANEL=ROOT/'client/src/assets/scs/evaluation'
 ABSTAIN={'INDETERMINATE','NO_MATCH_WITHIN_CORE_TAXA'}
 

@@ -1,0 +1,130 @@
+﻿
+> api@1.0.0 test
+> node --test test/*.test.js
+
+✔ Görev 5: Borelis_D1 is demoted to a non-scoring observation hint with curation metadata matching Alveolina_D3 (3.5462ms)
+✔ Görev 5: published literature profiles reproduce Section VIII-G counterfactual (0 false confirmations, 30% top-1, 50% top-3, 60% coverage) (14.6919ms)
+✔ Görev 5: 104 decision-tree paths keep 19/27 CONFIRMED and 34.16% Acc@1 while Acc@3 shifts 58.45% -> 57.48% (Borelis rank 2 -> 4) (36.4585ms)
+✔ consistency.test.js - Check 104 paths against Engine M (34.9966ms)
+✔ Görev 1: master decision trees carry unique answer_key on every answer and preserve AGG_Q2A TUBULAR values (2.9105ms)
+✔ Görev 1: import integrity validator rejects duplicate (question, value) without distinct answer_key (2.7226ms)
+✔ Görev 1: API walk routes AGG_Q2A.TUBULAR_COILED to AGG_Q3C, returns 409 for ambiguous legacy answerValue, and crawls 78/78 questions & 75/75 genera (433.9207ms)
+✔ AI simulations use separate records and actors, strict shared validators and immutable finals without human declarations (282.0928ms)
+✔ AI drafts are withheld during Form B, remain immutable, and require per-rule human verification with distinct provenance (259.1539ms)
+✔ mixed data categories are rejected by analysis and decision-tree/ontology sources are frozen (96.9832ms)
+✔ v32 snapshot freezes actual definitions and executable sources, detects changes and preserves V29 (135.8148ms)
+✔ all 21 explicit observations are required, negative observations are preserved, neutral tentative values remain neutral (3.2721ms)
+✔ rule corrections require scientific evidence, page/figure, problem and effect (0.4865ms)
+✔ Form B precedes Form A across both experts, every final form is immutable, drafts have optimistic concurrency (304.8834ms)
+✔ simultaneous final submissions commit once and retain independent responses (210.3089ms)
+✔ timer excludes pauses, caps unobserved browser gaps and survives server restarts (204.4806ms)
+✔ locked records are reproducible, sealed, reference-independent, and keep authorized corrections separate (345.4928ms)
+✔ agreement and deterministic clustered bootstrap use appropriate denominators and nonestimable edge cases (3.4426ms)
+✔ safe uploads remove metadata, retain dimensions and pixels, reject SVG and malformed input (12.466ms)
+✔ exports quote CSV cells, neutralize formula injection and escape report text (278.4693ms)
+✔ HTTP boundaries enforce roles, CSRF, blinding, per-account isolation, session revocation and invitation replay protection (657.4334ms)
+✔ Görev 2: NOT_OBSERVABLE and UNCERTAIN return 200 neutral outcome with neutralState on all 78/78 questions (including wildcard questions AGG_Q4H, AGG_Q4I, AGG_Q5E, AGG_Q6B) (359.911ms)
+✔ Görev 2: neutral state walks '*' edge ONLY when '*' is the sole outgoing edge of a question (13.3598ms)
+✔ Görev 2: client UI separates Not Observable and Uncertain into two distinct buttons (0.9346ms)
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+✔ Görev 6: releaseInfo computes deterministic sorted SHA-256 over api/data/*.json and reports tag v33 (70.8496ms)
+✔ Görev 6: /api/health returns status ok with release metadata when graph matches API (294.166ms)
+✔ Görev 6: /api/health returns status version_mismatch when graph tag, dataSha256, or Release node mismatches API (32.5158ms)
+✔ Görev 6: client Footer renders release version tag (0.8785ms)
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+✔ retired evaluation API is unavailable while public health remains available (77.0428ms)
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+✔ Görev 3 (N14): CHR_01 UNCERTAIN in all encodings evaluates all 75 genera with 0 excluded and no module filter (331.9193ms)
+✔ Görev 3: value-encoded UNCERTAIN stays UNCERTAIN (not converted to NOT_OBSERVABLE) (0.9099ms)
+✔ Görev 3 (N06 & N13): valid empty observations, valid ABSENT encodings, and out-of-scope combinations keep 200 behavior (20.2467ms)
+✔ Görev 3 (N07–N12): invalid inputs return 400 JSON naming the offending field (12.6449ms)
+✔ Görev 3 (N15): malformed JSON body returns 400 JSON (never HTML) (5.4702ms)
+✔ Görev 3: VLM normalizeObservations output remains 100% compatible with /score (4.772ms)
+✔ sensitivity options preserve default and do not mutate observations (2.0745ms)
+✔ tauObs affects output state while preserving the ranking (0.2843ms)
+✔ tauNoMatch is applied only when no active candidate remains (0.2165ms)
+✔ weight sign and threshold validation catches invalid experiment settings (0.5699ms)
+✔ scoring.table13.test.js - Tablo XIII A (1.7825ms)
+✔ scoring.table13.test.js - Tablo XIII B (0.3349ms)
+✔ evaluateRuleM - single character unobserved -> NEUTRAL (0.7198ms)
+✔ evaluateRuleM - two characters, one observed and matching, one unobserved -> MATCH (0.1172ms)
+✔ evaluateRuleM - two characters, one matching, one mismatching -> MISMATCH (0.0963ms)
+✔ evaluateRuleM - two alternative states, one observed -> MATCH (0.0671ms)
+✔ evaluateRuleM - implication CHR_17 STRONG implies PRESENT (0.0785ms)
+✔ evaluateRuleM - NOT_OBSERVABLE and UNCERTAIN never mismatch (0.0655ms)
+✔ scoreGenera - A=empty => NO_MATCH or INDETERMINATE (0.4329ms)
+✔ scoreGenera - implied characters do not artificially inflate nObserved (0.8294ms)
+✔ scoreGenera - nObserved < 2 => INDETERMINATE (0.2347ms)
+✔ scoreGenera - tie -> CANDIDATE_GENUS (0.2708ms)
+✔ Every controlled tentative value stays outside evidence for both neutral states (5.6711ms)
+✔ Invalid state or invalid absence never supplies positive evidence (0.1776ms)
+✔ Partitions OR pillars: an unobserved alternative cannot cause exclusion (0.2928ms)
+✔ A compound contradiction requires both adult-ontogeny and coiling observations (0.0959ms)
+✔ Oblique-section warning names affected rules without altering ranking (0.8056ms)
+✔ Idalina rejects the documented molluscan homonym without inventing an AphiaID (0.4443ms)
+✔ Historical Planocamerinoides is distinguished from its accepted registry target (0.0835ms)
+▶ Foraminifer domain guard
+  ✔ rejects the documented Idalina molluscan homonym (0.4289ms)
+✔ Foraminifer domain guard (1.028ms)
+▶ normalizeBool
+  ✔ should normalize 1 to true (0.1823ms)
+  ✔ should normalize "1" to true (0.0736ms)
+  ✔ should normalize true to true (0.0543ms)
+  ✔ should normalize 0 to false (0.0342ms)
+  ✔ should normalize "0" to false (0.026ms)
+  ✔ should normalize false to false (0.0408ms)
+  ✔ should normalize null to null (0.0414ms)
+  ✔ should normalize undefined to null (0.0588ms)
+  ✔ should normalize unknown string to null (0.0568ms)
+  ✔ should normalize empty string to null (0.0355ms)
+✔ normalizeBool (0.9302ms)
+▶ extractClassification
+  ✔ should extract Order, Superfamily, Family, Genus from nested tree (0.096ms)
+  ✔ should handle case-insensitive rank matching (0.0331ms)
+  ✔ should return all nulls for null input (0.9998ms)
+  ✔ should return all nulls for empty classification (0.0443ms)
+  ✔ should handle partial classification tree (0.0345ms)
+✔ extractClassification (1.3094ms)
+▶ extractFunctionalGroups
+  ✔ should extract functional groups from attributes (0.0826ms)
+  ✔ should return empty array for no matching attributes (0.0211ms)
+  ✔ should return empty array for null input (0.0138ms)
+  ✔ should not duplicate values (0.0263ms)
+✔ extractFunctionalGroups (0.1925ms)
+▶ Accepted vs unaccepted name handling
+  ✔ should identify accepted status correctly (0.031ms)
+  ✔ should preserve both queried and accepted names for unaccepted records (0.0265ms)
+✔ Accepted vs unaccepted name handling (0.0878ms)
+▶ Species vs Genus data separation
+  ✔ should not label species records as genus data (0.0925ms)
+  ✔ should allow genus-level records without generalization warning (0.0188ms)
+✔ Species vs Genus data separation (0.1402ms)
+▶ Opertorbitolites name preservation
+  ✔ should not silently change Opertorbitolites (0.0208ms)
+  ✔ should flag Opertorbitolites as needing taxonomic review (0.0131ms)
+✔ Opertorbitolites name preservation (0.058ms)
+▶ Case-insensitive search
+  ✔ should match lowercase search against mixed-case names (0.0343ms)
+  ✔ should match uppercase search against mixed-case names (0.0196ms)
+  ✔ should return all when search is empty (0.0197ms)
+✔ Case-insensitive search (0.1037ms)
+▶ WoRMS timeout fallback behavior
+  ✔ should return local data structure when WoRMS is unavailable (0.0284ms)
+  ✔ should return stale cache when WoRMS is unavailable but cache exists (0.0382ms)
+✔ WoRMS timeout fallback behavior (0.091ms)
+▶ Görev 4: WoRMS extant_only=false, 204 no-content, unaccepted synonyms, Idalina, and cache invalidation
+  ✔ includes extant_only=false in AphiaRecordsByName query and resolves fossil Idalina (AphiaID 520932) while rejecting molluscan homonym (761200) (0.6312ms)
+  ✔ handles HTTP 204 (No Content) as not_found (e.g. Chordoperculinoides, Pyrgoina) (0.0845ms)
+  ✔ exposes status, acceptedName/acceptedAphiaId, and valid_name/valid_AphiaID for unaccepted synonyms (0.1635ms)
+  ✔ invalidates legacy pre-v33 cached not_found entries that lack current cacheVersion (0.2119ms)
+✔ Görev 4: WoRMS extant_only=false, 204 no-content, unaccepted synonyms, Idalina, and cache invalidation (1.178ms)
+ℹ tests 93
+ℹ suites 10
+ℹ pass 93
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2551.7973
+

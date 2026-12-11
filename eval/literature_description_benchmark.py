@@ -50,6 +50,7 @@ def main():
     chars=read(ROOT/'api/data/characters.json')['characters'];core={r['genus']:r['module'] for r in read(ROOT/'api/data/rule_chr_mapping.json')};profiles=[]
     for i,(species,genus,values) in enumerate(specifications(),1):
         source=dict(SOURCES[genus]);p=OUT/'sources'/source.get('file','UNAVAILABLE')
+        if not p.exists():p=ROOT/'eval/results/v32/sources'/source.get('file','UNAVAILABLE')
         if p.exists():source['sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
         obs={c['id']:{'value':None,'state':'NOT_OBSERVABLE','reason':'Not stated unambiguously in selected description; this is textual missingness, not an image visibility assessment.'} for c in chars}
         for cid,(value,reason) in values.items():
@@ -58,6 +59,7 @@ def main():
         profiles.append({'case_id':f'LIT_{i:02}','dataset':'literature_descriptions','reference_species':species,'reference_genus':genus,
           'reference_module':core.get(genus),'module':module,'cohort':'Written-description development probes','status':'REFERENCE_CONFLICT_NOT_SCORED' if not values else 'LITERATURE_EXTRACTED_NOT_EXPERT_VERIFIED',
           'source':source,'observations':obs,'in_core':genus in core})
+    OUT.mkdir(parents=True,exist_ok=True)
     input_path=OUT/'literature_profiles.json';input_text=json.dumps(profiles,ensure_ascii=False,indent=2)+'\n'
     if input_path.exists():assert input_path.read_text('utf-8')==input_text,'Do not tune frozen literature profiles after seeing ranks'
     else:input_path.write_text(input_text,encoding='utf-8')

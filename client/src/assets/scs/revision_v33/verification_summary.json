@@ -1,0 +1,116 @@
+{
+  "API_tests_passed": 93,
+  "evaluation_regression_tests_passed": 7,
+  "competency_queries_passed": 10,
+  "HermiT": {
+    "reasoner": "HermiT via Owlready2",
+    "java": "C:\\Users\\matis\\.gemini\\antigravity\\brain\\326daf75-a551-44ff-a905-0f10a9ddb2c8\\scratch\\tools\\jdk\\jdk-21.0.13.1+2\\bin\\java.exe",
+    "probes": [
+      {
+        "probe": "base",
+        "consistent": true,
+        "expected_consistent": true,
+        "unsatisfiable_named_classes": []
+      },
+      {
+        "probe": "disjoint_category",
+        "consistent": false,
+        "expected_consistent": false,
+        "unsatisfiable_named_classes": null
+      },
+      {
+        "probe": "two_distinct_modules",
+        "consistent": false,
+        "expected_consistent": false,
+        "unsatisfiable_named_classes": null
+      },
+      {
+        "probe": "invalid_evidence_level",
+        "consistent": false,
+        "expected_consistent": false,
+        "unsatisfiable_named_classes": null
+      },
+      {
+        "probe": "min2_vs_max1",
+        "consistent": false,
+        "expected_consistent": false,
+        "unsatisfiable_named_classes": null
+      }
+    ],
+    "closed_world_json_cardinality_checks_passed": true,
+    "note": "Negative controls are isolated in-memory worlds. Missing OWL assertions alone do not establish inconsistency under open-world semantics."
+  },
+  "isolated_api_crawl": {
+    "questionsReached": 78,
+    "totalQuestionsExpected": 78,
+    "generaReached": 75,
+    "totalGeneraExpected": 75,
+    "outcomesReached": 9,
+    "edgesTraversed": 173,
+    "aggQ3cReached": true,
+    "ammodiscusReached": true,
+    "glomospiraReached": true,
+    "aggQ2aCoiledTarget": "AGG_Q3C",
+    "aggQ2aUncoiledTarget": "AGG_Q3B",
+    "legacyAmbiguousTubularStatus": 409,
+    "legacyAmbiguousMatchingKeys": [
+      "AGG_Q2A.TUBULAR_COILED",
+      "AGG_Q2A.TUBULAR_UNCOILED"
+    ]
+  },
+  "isolated_neutral_states": {
+    "nodesTested": 79,
+    "totalRequestsPassed": 158,
+    "states": [
+      "NOT_OBSERVABLE",
+      "UNCERTAIN"
+    ]
+  },
+  "isolated_probe_a2": {
+    "total": 75,
+    "exactMatches": 75,
+    "mismatches": 0
+  },
+  "worms_live_verification": {
+    "verifiedAt": "2026-12-11T14:03:05.976Z",
+    "cacheVersion": "v33_extant_false",
+    "queryParameters": "like=false&marine_only=false&extant_only=false",
+    "totalGenera": 75,
+    "acceptedCount": 70,
+    "unacceptedCount": 3,
+    "notFoundCount": 2,
+    "unacceptedSynonyms": [
+      {
+        "genus": "Palaeonummulites",
+        "aphiaId": 848829,
+        "status": "unaccepted",
+        "valid_name": "Nummulites",
+        "valid_AphiaID": 520941
+      },
+      {
+        "genus": "Nummulitoides",
+        "aphiaId": 932109,
+        "status": "unaccepted",
+        "valid_name": "Ranikothalia",
+        "valid_AphiaID": 721537
+      },
+      {
+        "genus": "Planocamerinoides",
+        "aphiaId": 848836,
+        "status": "unaccepted",
+        "valid_name": "Nummulites",
+        "valid_AphiaID": 520941
+      }
+    ],
+    "notFoundGenera": [
+      "Pyrgoina",
+      "Chordoperculinoides"
+    ],
+    "idalinaCheck": {
+      "status": "accepted",
+      "aphiaId": 520932,
+      "authority": "Schlumberger & Munier-Chalmas, 1884"
+    }
+  },
+  "browser": null
+}

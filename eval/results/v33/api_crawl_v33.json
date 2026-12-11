@@ -1,0 +1,108 @@
+{
+  "baseUrl": "http://127.0.0.1:54041",
+  "verifiedAt": "2026-12-11T14:42:21.668Z",
+  "health": {
+    "status": "ok",
+    "message": "Foraminifera Fossil API is running.",
+    "release": {
+      "tag": "v33",
+      "gitCommit": "8900db060d07a360fd2998fee66cf08823de5b04",
+      "dataSha256": "c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13",
+      "importedAt": "2026-12-11T14:42:17.780Z"
+    },
+    "api": {
+      "tag": "v33",
+      "gitCommit": "8900db060d07a360fd2998fee66cf08823de5b04",
+      "dataSha256": "c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13"
+    },
+    "graph": {
+      "tag": "v33",
+      "gitCommit": "8900db060d07a360fd2998fee66cf08823de5b04",
+      "dataSha256": "c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13",
+      "importedAt": "2026-12-11T14:42:17.780Z"
+    }
+  },
+  "decisionTreeCrawl": {
+    "questionsReached": 78,
+    "totalQuestionsExpected": 78,
+    "generaReached": 75,
+    "totalGeneraExpected": 75,
+    "outcomesReached": 9,
+    "edgesTraversed": 173,
+    "aggQ3cReached": true,
+    "ammodiscusReached": true,
+    "glomospiraReached": true,
+    "aggQ2aCoiledTarget": "AGG_Q3C",
+    "aggQ2aUncoiledTarget": "AGG_Q3B",
+    "legacyAmbiguousTubularStatus": 409,
+    "legacyAmbiguousMatchingKeys": [
+      "AGG_Q2A.TUBULAR_COILED",
+      "AGG_Q2A.TUBULAR_UNCOILED"
+    ]
+  },
+  "neutralStates": {
+    "nodesTested": 79,
+    "totalRequestsPassed": 158,
+    "states": [
+      "NOT_OBSERVABLE",
+      "UNCERTAIN"
+    ]
+  },
+  "scoreValidation": {
+    "N06": {
+      "status": 200,
+      "active": 75,
+      "excluded": 0
+    },
+    "N07": {
+      "status": 400,
+      "field": "CHR_999"
+    },
+    "N08": {
+      "status": 400,
+      "field": "CHR_01"
+    },
+    "N09": {
+      "status": 400,
+      "field": "CHR_01"
+    },
+    "N10": {
+      "status": 400,
+      "field": "observations"
+    },
+    "N11": {
+      "status": 400,
+      "field": "module"
+    },
+    "N12": {
+      "status": 400,
+      "field": "CHR_11"
+    },
+    "N13": {
+      "status": 200,
+      "outcome": "NO_MATCH_WITHIN_CORE_TAXA"
+    },
+    "N14": {
+      "status": 200,
+      "module": null,
+      "active": 75,
+      "excluded": 0
+    },
+    "N15": {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8"
+    }
+  },
+  "probeA2": {
+    "total": 75,
+    "exactMatches": 75,
+    "mismatches": 0
+  },
+  "versionMismatchVerified": {
+    "mismatchStatus": "version_mismatch",
+    "mismatchReasons": [
+      "tag mismatch: api=v33, graph=v32"
+    ],
+    "restoredStatus": "ok"
+  }
+}
