@@ -4,12 +4,12 @@ Unexpressible qualifiers remain non-scoring; this is not expert validation.
 The immutable starting point is archive/pre_audit_20261111.
 """
 from pathlib import Path
-import json, copy, hashlib
+import json, copy, hashlib, os
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / 'api/data'
 SNAP = REPO / 'eval/archive/pre_audit_20261111'
-OUT = REPO / 'eval/results/revision'
+OUT = REPO / 'eval/results' / os.environ.get('FORAM_EVAL_RELEASE', 'v33')
 
 def main():
     original = json.loads((SNAP/'rule_chr_mapping.json').read_text('utf-8'))
@@ -17,12 +17,12 @@ def main():
     by_id = {r['rule_key']: r for r in rules}
     changes = []
 
-    def set_pairs(key, pairs, reason, provenance='Existing rule text'):
+    def set_pairs(key, pairs, reason, provenance='Existing rule text', date='2026-11-11'):
         r = by_id[key]
         before = copy.deepcopy(r['mappings'])
         r['mappings'] = [dict(chr_id=c, value=v, confidence='HIGH') for c,v in pairs]
         if before != r['mappings']:
-            r['curation'] = {'date':'2026-11-11', 'basis':provenance, 'reason':reason,
+            r['curation'] = {'date':date, 'basis':provenance, 'reason':reason,
                              'independent_expert_validated':False}
             changes.append(dict(rule_key=key, before=before, after=r['mappings'], reason=reason, basis=provenance))
 
@@ -91,6 +91,15 @@ def main():
     # audit.py's original M-D screen. Repair using the statements, not accuracy.
     set_pairs('Caudammina_D2',[], 'Tubular inter-chamber connections are not whole-test shape; the vocabulary has no connection-shape character.')
     set_pairs('Ammobaculites_D1',[('CHR_09','PLANISPIRAL_TO_UNISERIAL')], 'The jointly stated early planispiral and adult uniserial ontogeny is represented by the existing transition state, rather than simultaneous incompatible coiling values.')
+    # Section VIII-G (v33): demote Borelis_D1 from generic CHR_11=PRESENT proxy to
+    # a non-scoring observation hint pending domain-expert validation.
+    set_pairs(
+        'Borelis_D1',
+        [],
+        'Qualifier (smaller secondary chamberlet tier) is not represented in the controlled vocabulary; retain rule as a non-scoring observation hint.',
+        provenance='Section VIII-G diagnosis, v33',
+        date='2026-12-11',
+    )
     OUT.mkdir(parents=True,exist_ok=True)
     (DATA/'rule_chr_mapping.json').write_text(json.dumps(rules,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
     # Genus cards retain all original evidence levels/texts. Synchronize provenance

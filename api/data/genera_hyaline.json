@@ -546,8 +546,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 3,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 4,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -579,8 +579,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 2,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 3,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -612,8 +612,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 2,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 3,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -649,8 +649,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 2,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 3,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -682,8 +682,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 2,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 3,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -719,8 +719,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 2,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 3,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -768,8 +768,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 3,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 5,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -822,8 +822,8 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 4,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 6,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }
@@ -871,7 +871,7 @@
       "closest_comparisons": [],
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 4,
+        "scoring_rules": 5,
         "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
@@ -1434,8 +1434,8 @@
       "section_note": "Reliable separation from *Ranikothalia* and *Nummulitoides* may require axial as well as equatorial information; diagnosis should not be forced from a single unsuitable random section.",
       "mapping_curation": {
         "date": "2026-11-11",
-        "scoring_rules": 10,
-        "has_scoring_diagnostic": false,
+        "scoring_rules": 11,
+        "has_scoring_diagnostic": true,
         "independent_expert_validated": false,
         "mapping_master": "rule_chr_mapping.json"
       }

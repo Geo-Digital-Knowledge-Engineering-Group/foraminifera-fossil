@@ -96,8 +96,10 @@ test('consistency.test.js - Check 104 paths against Engine M', (t) => {
     }
   }
 
-  // Independently reproduced by the Python Engine M after the 2026-11-11
-  // mapping audit. Frozen pre-revision inputs/results remain under eval/archive.
+  // Independently reproduced by the Python Engine M after the v33 Borelis_D1
+  // demotion (Section VIII-G): Borelis moves from rank 2 to rank 4 on its own
+  // path, reducing shared-rank top-3 from 79 to 78 while CONFIRMED 19/27,
+  // unique/tied rank-1, and 0 leaf exclusions remain unchanged.
   assert.strictEqual(totals.CONFIRMED_GENUS, 27);
   assert.strictEqual(totals.conf_correct, 19);
   assert.strictEqual(totals.CANDIDATE_GENUS, 56);
@@ -107,5 +109,5 @@ test('consistency.test.js - Check 104 paths against Engine M', (t) => {
   assert.strictEqual(totals.leaf_excluded, 0);
   assert.strictEqual(totals.rank1_unique, 32);
   assert.strictEqual(totals.rank1_tied, 31);
-  assert.strictEqual(totals.top3, 79);
+  assert.strictEqual(totals.top3, 78);
 });

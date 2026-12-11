@@ -42,7 +42,7 @@
   {
    "paths": 42,
    "rank1_unique": 11,
-   "top3": 29,
+   "top3": 28,
    "conf_total": 12,
    "conf_correct": 10,
    "rank1_tied": 16,
@@ -58,7 +58,7 @@
   {
    "paths": 42,
    "rank1_unique": 12,
-   "top3": 34,
+   "top3": 33,
    "conf_total": 8,
    "conf_correct": 7,
    "rank1_tied": 17

@@ -4488,14 +4488,14 @@
     "level": "D",
     "code": "D1",
     "text": "Main chamberlets accompanied by smaller secondary chamberlets/tier",
-    "mappings": [
-      {
-        "chr_id": "CHR_11",
-        "value": "PRESENT",
-        "confidence": "MEDIUM"
-      }
-    ],
-    "status": "MEDIUM"
+    "mappings": [],
+    "status": "MEDIUM",
+    "curation": {
+      "date": "2026-12-11",
+      "basis": "Section VIII-G diagnosis, v33",
+      "reason": "Qualifier (smaller secondary chamberlet tier) is not represented in the controlled vocabulary; retain rule as a non-scoring observation hint.",
+      "independent_expert_validated": false
+    }
   },
   {
     "rule_key": "Borelis_D2",

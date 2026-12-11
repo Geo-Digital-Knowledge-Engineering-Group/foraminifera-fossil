@@ -83,6 +83,17 @@ def main():
     # Avoid counting the same longitudinal feature as both M and D: the detailed
     # D2 stays a hint while M4 now expresses the actual partitions-or-pillars.
     byrule['Pseudolacazina_D2']['mappings']=[]
+    # Section VIII-G (v33): demote Borelis_D1 from generic CHR_11=PRESENT proxy to
+    # a non-scoring observation hint (matching Alveolina_D3) pending domain-expert sign-off.
+    b_d1=byrule['Borelis_D1']
+    b_d1['mappings']=[]
+    b_d1['curation']={
+      'date':'2026-12-11',
+      'basis':'Section VIII-G diagnosis, v33',
+      'reason':'Qualifier (smaller secondary chamberlet tier) is not represented in the controlled vocabulary; retain rule as a non-scoring observation hint.',
+      'independent_expert_validated':False,
+    }
+    log.append({'kind':'diagnostic_demotion_v33','rule_key':'Borelis_D1','mapping':[],'basis':'Section VIII-G diagnosis, v33','source_text':b_d1['text'],'requires_domain_expert_approval':True})
     c=byrule['Vertebralina_C2'];c['mappings']=[{'chr_id':cid,'value':value,'confidence':'MEDIUM'} for cid,value in [('CHR_06','PLANISPIRAL'),('CHR_09','NONE')]];c['match_mode']='ALL_OBSERVED'
     for genus,code,text,cid,value,url in [
       ('Miliola','D1','Cribrate trematophore at the aperture','CHR_16','CRIBRATE','https://forams.treatise.geolex.org/displayInfo.php?genera=Miliola'),
@@ -95,7 +106,11 @@ def main():
     for module in ['agglutinated','porcelaneous','hyaline']:
         card=read(BASE/f'genera_{module}.json')
         for g in card['genera']:
-            g['rules']={level:[{'code':r['code'],'text':r['text'],**({'match_mode':r['match_mode']} if r.get('match_mode') else {})} for r in rules if r['genus']==g['genus'] and r['level']==level] for level in ['M','D','S','C']}
+            grs=[r for r in rules if r['genus']==g['genus']]
+            g['rules']={level:[{'code':r['code'],'text':r['text'],**({'match_mode':r['match_mode']} if r.get('match_mode') else {})} for r in grs if r['level']==level] for level in ['M','D','S','C']}
+            if 'mapping_curation' in g:
+                g['mapping_curation']['scoring_rules']=sum(any(m.get('value') for m in r['mappings']) for r in grs)
+                g['mapping_curation']['has_scoring_diagnostic']=any(r['level']=='D' and any(m.get('value') for m in r['mappings']) for r in grs)
         save(ROOT/f'api/data/genera_{module}.json',card)
     log.append({'kind':'disjunctive_rule','rule_key':r['rule_key'],'mode':'ANY','semantics':'MATCH if any alternative holds; MISMATCH only if all alternatives are observed and fail; otherwise NEUTRAL.'})
     save(ROOT/'api/data/characters.json',chars);save(ROOT/'api/data/rule_chr_mapping.json',rules)
