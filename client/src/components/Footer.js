@@ -43,16 +43,37 @@ function GlobeIcon() {
   );
 }
 
+const RELEASE_TAG = process.env.REACT_APP_RELEASE_TAG || "v33";
+const HEALTH_URL = (process.env.REACT_APP_API_URL || "") + "/api/health";
+
 function Footer() {
   const { t, lang, toggleLanguage } = useLanguage();
   const year = new Date().getFullYear();
   const [showTop, setShowTop] = useState(false);
+  const [healthRelease, setHealthRelease] = useState(null);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(HEALTH_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) {
+          setHealthRelease({
+            tag: data.graph?.tag || data.api?.tag || RELEASE_TAG,
+            dataSha256: data.graph?.dataSha256 || data.api?.dataSha256 || null,
+            status: data.status || "ok",
+          });
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   const scrollToTop = () => {
@@ -110,6 +131,11 @@ function Footer() {
             <span>{lang === "tr" ? "Türkçe (Türkiye)" : "English (United States)"}</span>
           </button>
           <p className="site-footer-disclaimer">{t("warning.disclaimer")}</p>
+          <p className="site-footer-version" data-testid="release-version">
+            GeoKnow {healthRelease?.tag || RELEASE_TAG}
+            {healthRelease?.dataSha256 ? ` · ${healthRelease.dataSha256.slice(0, 8)}` : ""}
+            {healthRelease?.status === "version_mismatch" ? " (version mismatch)" : ""}
+          </p>
           <p className="site-footer-copy">© GeoKnow {year} · {t("footer.rights")}</p>
         </div>
       </div>

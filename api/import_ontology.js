@@ -25,6 +25,7 @@ const fs = require("fs");
 const path = require("path");
 const neo4j = require("neo4j-driver");
 const { validateDecisionTrees } = require("./src/services/treeValidation");
+const { getApiReleaseInfo } = require("./src/services/releaseInfo");
 
 // ── Data paths ──────────────────────────────────────────────────────────
 const DATA_DIR = path.join(__dirname, "data");
@@ -108,6 +109,7 @@ async function step1_createConstraints(session) {
     "CREATE CONSTRAINT outcome_id IF NOT EXISTS FOR (o:Outcome) REQUIRE o.id IS UNIQUE",
     "CREATE CONSTRAINT taxon_profile_key IF NOT EXISTS FOR (tp:TaxonProfile) REQUIRE tp.key IS UNIQUE",
     "CREATE CONSTRAINT worms_cache_key IF NOT EXISTS FOR (wc:WormsCache) REQUIRE wc.key IS UNIQUE",
+    "CREATE CONSTRAINT release_tag IF NOT EXISTS FOR (rel:Release) REQUIRE rel.tag IS UNIQUE",
   ];
   for (const c of constraints) {
     await session.run(c);
@@ -529,6 +531,27 @@ async function step11_createTaxonProfiles(session) {
   await runBatch(session, stmts, "TaxonProfiller");
 }
 
+async function step12_createRelease(session) {
+  console.log("\n[12] Release dugumu yaziliyor...");
+  const info = getApiReleaseInfo(DATA_DIR);
+  const importedAt = new Date().toISOString();
+
+  await session.run(
+    `MERGE (rel:Release {tag: $tag})
+     SET rel.gitCommit = $gitCommit,
+         rel.dataSha256 = $dataSha256,
+         rel.importedAt = $importedAt`,
+    {
+      tag: info.tag,
+      gitCommit: info.gitCommit,
+      dataSha256: info.dataSha256,
+      importedAt,
+    }
+  );
+  console.log(`  Release: tag=${info.tag}, commit=${info.gitCommit.slice(0, 12)}, dataSha256=${info.dataSha256.slice(0, 12)}...`);
+  return { ...info, importedAt };
+}
+
 // ── Verification ────────────────────────────────────────────────────────
 async function verify(session) {
   console.log("\n[✓] DOGRULAMA SORGULARI");
@@ -548,6 +571,7 @@ async function verify(session) {
     { label: "Question", cypher: "MATCH (n:Question) RETURN count(n) AS c" },
     { label: "Outcome", cypher: "MATCH (n:Outcome) RETURN count(n) AS c" },
     { label: "TaxonProfile", cypher: "MATCH (n:TaxonProfile) RETURN count(n) AS c" },
+    { label: "Release", cypher: "MATCH (n:Release) RETURN count(n) AS c" },
   ];
 
   const expected = {
@@ -560,6 +584,7 @@ async function verify(session) {
     Value: chars.characters.reduce((n,c)=>n+c.values.length,0),
     RuleItem: ruleMap.length,
     TaxonProfile: 18,
+    Release: 1,
   };
 
   let allOk = true;
@@ -698,6 +723,7 @@ async function main() {
     await step9_createDecisionTrees(session);
     await step10_createRuleMappings(session);
     await step11_createTaxonProfiles(session);
+    await step12_createRelease(session);
 
     await verify(session);
 

@@ -61,7 +61,8 @@ module.exports = {
       ],
     }),
     new webpack.DefinePlugin({
-      'process.env.REACT_APP_API_URL': JSON.stringify(process.env.REACT_APP_API_URL || 'https://foraminifera-fossil.onrender.com')
+      'process.env.REACT_APP_API_URL': JSON.stringify(process.env.REACT_APP_API_URL || 'https://foraminifera-fossil.onrender.com'),
+      'process.env.REACT_APP_RELEASE_TAG': JSON.stringify(process.env.REACT_APP_RELEASE_TAG || 'v33')
     })
   ],
 
