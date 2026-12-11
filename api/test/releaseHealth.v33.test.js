@@ -145,6 +145,21 @@ test("Görev 6: /api/health returns status version_mismatch when graph tag, data
   );
 });
 
+test("Görev 6: computeDataSha256 is invariant to CRLF vs LF line endings across Windows and Linux", () => {
+  const os = require("node:os");
+  const { computeDataSha256 } = require("../src/services/releaseInfo");
+  const dirLf = fs.mkdtempSync(path.join(os.tmpdir(), "foram-sha-lf-"));
+  const dirCrlf = fs.mkdtempSync(path.join(os.tmpdir(), "foram-sha-crlf-"));
+  try {
+    fs.writeFileSync(path.join(dirLf, "a.json"), "{\n  \"k\": 1\n}\n", "utf-8");
+    fs.writeFileSync(path.join(dirCrlf, "a.json"), "{\r\n  \"k\": 1\r\n}\r\n", "utf-8");
+    assert.equal(computeDataSha256(dirLf).dataSha256, computeDataSha256(dirCrlf).dataSha256);
+  } finally {
+    fs.rmSync(dirLf, { recursive: true, force: true });
+    fs.rmSync(dirCrlf, { recursive: true, force: true });
+  }
+});
+
 test("Görev 6: client Footer renders release version tag", () => {
   const footerSrc = fs.readFileSync(
     path.join(__dirname, "../../client/src/components/Footer.js"),

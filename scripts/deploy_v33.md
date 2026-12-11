@@ -18,7 +18,7 @@
    ```bash
    node -e "console.log(JSON.stringify(require('./api/src/services/releaseInfo').getApiReleaseInfo(), null, 2))"
    ```
-   Expected v33 `dataSha256`: `c99ecad08322957ee128acb24eba74097289c6519b6729bb3b173317c409ea13` (verify against your checked-out commit).
+   Expected v33 `dataSha256` (LF-normalized, identical on Windows and Linux): `2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999` (verify against your checked-out commit).
 
 ---
 

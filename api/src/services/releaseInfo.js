@@ -30,9 +30,13 @@ function computeDataSha256(dataDir = DEFAULT_DATA_DIR) {
 
   const hash = crypto.createHash("sha256");
   for (const file of files) {
+    // Normalize CRLF -> LF so Windows and Linux checkouts produce the exact same SHA-256.
+    const normalizedContent = fs
+      .readFileSync(path.join(dataDir, file), "utf-8")
+      .replace(/\r\n/g, "\n");
     hash.update(file);
     hash.update("\0");
-    hash.update(fs.readFileSync(path.join(dataDir, file)));
+    hash.update(normalizedContent, "utf-8");
     hash.update("\0");
   }
 
