@@ -1,4 +1,14 @@
-<img width="2848" height="1418" alt="image" src="https://github.com/user-attachments/assets/bbcebdab-005f-4c9a-956e-48f070ac32ca" />
+# GeoKnow — Paleocene–Eocene Benthic Foraminifera Identification & Decision Support (v33)
+
+Live application: **https://geoknow.asrlab.cloud** · API health: **https://foraminifera-fossil.onrender.com/api/health**
+
+![GeoKnow v33 Home](screenshots/geoknow_v33_home.png)
+
+## Live Application Preview (v33)
+
+Four-panel view captured directly from the live v33 deployment: **(a)** step-by-step decision-tree walk to *Rhabdammina* with graded rule cards, **(b)** live WoRMS taxonomic validation (`AphiaID 112315`), **(c)** evidence-weighted character scoring (*Ammodiscus*, 19 pts, `CONFIRMED_GENUS`), and **(d)** automatic mandatory-rule exclusions (18 genera).
+
+![GeoKnow v33 Diagnosis and WoRMS Validation](eval/results/v33/figure3_live/Figure_3_v33_composite.png)
 
 The project is designed around the following principles:
 
