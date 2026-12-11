@@ -1,0 +1,156 @@
+{
+  "description": "S12 v33 live rerun with the reconstructed seeded generator (new protocol; see README).",
+  "run": {
+    "startedAt": "2026-12-11T17:18:08Z (first response)",
+    "finishedAt": "2026-12-11T17:21:57.828Z",
+    "client": "author's Chrome via Claude in Chrome, page origin https://geoknow.asrlab.cloud, 3 concurrent workers",
+    "endpoint": "POST https://foraminifera-fossil.onrender.com/api/diagnose/score",
+    "requests": 1057,
+    "non200": 0,
+    "errors": 0,
+    "medianMs_3workers": 615.4
+  },
+  "generator": {
+    "file": "harness/gen_s12_v33.js",
+    "seed": 20261211,
+    "prng": "mulberry32(FNV-1a(seed|genus|fraction|repeat))",
+    "setsSha256": "84b4c9d8356c1cb0079515f0d5bc7428cc93f4a2bbeeb9ec0fbe6f5efc731c16",
+    "setsSha256_browser_equal": true,
+    "counts": {
+      "ideal": 75,
+      "mask25": 225,
+      "mask50": 225,
+      "mask75": 225,
+      "mandatory": 74,
+      "contradictory": 54,
+      "wrongwall": 75,
+      "path": 104
+    },
+    "total": 1057
+  },
+  "oracle": {
+    "file": "oracle_s12_v33_offline.json",
+    "engine": "api/src/services/scoring.js @ 00be0a7",
+    "blocks": [
+      "533ecde5fdedbf35f1e5b1c94aaadcc27b1e4547e18900e9d6d41a384348213c",
+      "f12e9bff3ebc5436170f022094528a22262e1c81ad364b9a0186d3ffa1ee603f",
+      "6b18021ecb88ff5fbe10452880b5ae2dc7a0942a6cfee221f7549936ffcef278",
+      "e6f9ca1f1d8687c991c54fb9f925cc416a8365fe3b3958f5c21c90a062a424bd",
+      "6d334894730b63bc0b3e24c9cdf6e6a0d80d8a1cba1a61de5d73fad8ed205c7b",
+      "84404118f167d90c8abe67dbaa51117540a016a46e78157ce90e9fe25d956b95",
+      "70150866134fa82e78159f7d1ba3b343ee636f4a879893b59248199d616b26f9",
+      "57036bd0d96c64edbb031221b410f79d62034062611c9f42cca0edd102506670",
+      "837c355ab78f9de0d3633a4fde101ca9b2f9eae03be3fec352eb80e919971dc9",
+      "b13c51be849e6e7533c8edcce00aefcc7e4d33e255ea9e46d90425a3949a1bc9",
+      "540d3282766f39e389c3e4b5e938db61a4837bf89035c34814ef3c626ab92822",
+      "df4df587981ba368994b7dfa48577684131f440018e0bf9707e5d4f9a3b7d1d0",
+      "d638a96c07504c0af4497364a8ce6a0dfb51b9853d77a3a960e42f5e1bcb7d07",
+      "5221323093fe8e82434bed3987eb6ef6fc70062509744dccb9b72954085d2a67",
+      "6a017285627b27c1ee3806f066651fb5decbea315f8bcc41e426278fa2d60a55",
+      "060f4b48ab78e38be7bf8edb8806b0ab53c17016fe791e27618f30eaa85d435b",
+      "4a28809408f39402290fb12da0697745aab396434f47457af48a680c686509ab",
+      "e3a35ad93809525ee3f8ae6018ffdc0e8a92b6e5c96ac4999363108f1055184c",
+      "3b227f4eb50832a1e05655c9041c18ad9f623c3e61069d6c046f19a667fc9895",
+      "f463cefa38fd3b5ce21e2a26ce98b58d42240ad2350a1bb331b440b6e8114bfc",
+      "f3ba2dcb04a201fcc9ef76eda49cf8280fb7d144c10694bdf1774fc85d24eb60",
+      "22baa0029f60f407ee0a686bb09caa24b52ef4ecad233cc1b47d8ccde37bc365"
+    ]
+  },
+  "liveEqualsOracle": {
+    "blocksMatched": 22,
+    "blocksTotal": 22,
+    "allSetsEqual": true
+  },
+  "liveCounts": {
+    "ideal": {
+      "n": 75,
+      "top1alone": 64,
+      "top3": 75,
+      "refExcl": 0,
+      "wrongConf": 0,
+      "conf": 60,
+      "indet": 1
+    },
+    "mask25": {
+      "n": 225,
+      "top1alone": 144,
+      "top3": 219,
+      "refExcl": 0,
+      "wrongConf": 8,
+      "conf": 116,
+      "indet": 33
+    },
+    "mask50": {
+      "n": 225,
+      "top1alone": 107,
+      "top3": 218,
+      "refExcl": 0,
+      "wrongConf": 4,
+      "conf": 54,
+      "indet": 103
+    },
+    "mask75": {
+      "n": 225,
+      "top1alone": 43,
+      "top3": 212,
+      "refExcl": 0,
+      "wrongConf": 2,
+      "conf": 6,
+      "indet": 218
+    },
+    "mandatory": {
+      "n": 74,
+      "top1alone": 0,
+      "top3": 0,
+      "refExcl": 74,
+      "wrongConf": 5,
+      "conf": 5,
+      "indet": 13
+    },
+    "contradictory": {
+      "n": 54,
+      "top1alone": 6,
+      "top3": 16,
+      "refExcl": 22,
+      "wrongConf": 19,
+      "conf": 19,
+      "indet": 1
+    },
+    "wrongwall": {
+      "n": 75,
+      "top1alone": 0,
+      "top3": 0,
+      "refExcl": 0,
+      "wrongConf": 16,
+      "conf": 16,
+      "indet": 24
+    },
+    "path": {
+      "n": 104,
+      "top1alone": 32,
+      "top3": 78,
+      "refExcl": 0,
+      "wrongConf": 8,
+      "conf": 27,
+      "indet": 10
+    }
+  },
+  "tableXIV_live_v33": {
+    "Live result identical to the oracle (1,057 sets)": "100% (22/22 blocks of 50 per-set signature hashes equal)",
+    "Ideal profile: genus ranked first alone (75)": "85.3%",
+    "Ideal profile: genus within the top three (75)": "100.0%",
+    "Genera excluded by their own ideal profile (75)": "0",
+    "25% masked: top three / wrong CONF. (225)": "97.3% / 3.6%",
+    "50% masked: top three / wrong CONF. (225)": "96.9% / 1.8%",
+    "75% masked: top three / INDET. (225)": "94.2% / 96.9%",
+    "Mandatory violation excludes the genus (74)": "100.0%",
+    "Wrong wall composition: CONF. (75)": "21.3%"
+  },
+  "rawResponses": {
+    "file": "S12_v33_live_raw_responses.json (downloaded from the browser to the author's computer)",
+    "bytes": 30057810,
+    "sha256": "f777241870eb78ec05374ddd4393a688bdf79d88e9bf44e97dd179ef529fb1d1",
+    "parts": "part1 = 568 harness requests (crawl, neutral, validation, probe_A2, repeat, WoRMS, health); part2 = 1,057 S12 requests"
+  },
+  "comparability": "Masked rows use new seeds and a reimplemented generator; they match the pre-repair S12 rows in design, not set by set. Mandatory-violation (74) and wrong-wall (75) sets follow the described construction; the wrong-wall CONF rate (21.3%) equals the deterministic v33 oracle value in eval/results/v33_number_diff.md."
+}

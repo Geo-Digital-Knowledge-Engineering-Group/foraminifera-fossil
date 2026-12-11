@@ -1,0 +1,1356 @@
+{
+  "description": "Live black-box retest of the deployed GeoKnow v33 service (read-only), run in the author's Chrome via Claude in Chrome from page origin https://geoknow.asrlab.cloud. Protocol mirrors eval/crawl_v33_api.cjs (--with-probe-a2) plus 70 repeated requests and a 75-genus WoRMS check through /api/taxa/profile.",
+  "baseUrl": "https://foraminifera-fossil.onrender.com",
+  "startedAt": "2026-12-11T16:55:31.886Z",
+  "finishedAt": "2026-12-11T17:04:20.877Z",
+  "masterFiles": {
+    "source": "raw.githubusercontent.com/datkanber/foraminifera-fossil/<commit>/api/data/*.json",
+    "commit": "00be0a7376faeb662629dc2d5e99f7df0697068b",
+    "dataSha256_computedInBrowser": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999",
+    "idealProfilesSha256": "3f99836abab3284c7406a7f1b32f7af45a992e6d362747c1350d5c818b7835bb"
+  },
+  "health": {
+    "status": "ok",
+    "message": "Foraminifera Fossil API is running.",
+    "release": {
+      "tag": "v33",
+      "gitCommit": "00be0a7376faeb662629dc2d5e99f7df0697068b",
+      "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999",
+      "importedAt": "2026-12-11T16:50:32.818Z"
+    },
+    "api": {
+      "tag": "v33",
+      "gitCommit": "62a96b132d8d1524a6e1fbb60ca4adb0d1285e9e",
+      "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999"
+    },
+    "graph": {
+      "tag": "v33",
+      "gitCommit": "00be0a7376faeb662629dc2d5e99f7df0697068b",
+      "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999",
+      "importedAt": "2026-12-11T16:50:32.818Z"
+    }
+  },
+  "healthEnd": {
+    "status": "ok",
+    "message": "Foraminifera Fossil API is running.",
+    "release": {
+      "tag": "v33",
+      "gitCommit": "00be0a7376faeb662629dc2d5e99f7df0697068b",
+      "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999",
+      "importedAt": "2026-12-11T16:50:32.818Z"
+    },
+    "api": {
+      "tag": "v33",
+      "gitCommit": "62a96b132d8d1524a6e1fbb60ca4adb0d1285e9e",
+      "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999"
+    },
+    "graph": {
+      "tag": "v33",
+      "gitCommit": "00be0a7376faeb662629dc2d5e99f7df0697068b",
+      "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999",
+      "importedAt": "2026-12-11T16:50:32.818Z"
+    }
+  },
+  "note_commits": "API process reports gitCommit 62a96b1 (Render deploy); graph Release node reports 00be0a7 (written by api/scripts/sync-release-node.js). 00be0a7 changes only releaseInfo.js CRLF/LF normalization, a unit test, and the sync script; dataSha256 identical.",
+  "checks": {
+    "health": true,
+    "crawl_78_75": true,
+    "legacy_409": true,
+    "neutral_158": true,
+    "N06_N15": true,
+    "probeA2_75": true,
+    "repeat_70": true
+  },
+  "requests": {
+    "total": 568,
+    "perPhase": {
+      "health": 1,
+      "crawl": 177,
+      "neutral": 158,
+      "validation": 11,
+      "probeA2": 75,
+      "repeat": 70,
+      "worms": 75,
+      "health_end": 1
+    },
+    "non200": {
+      "crawl:409": 1,
+      "validation:400": 7
+    },
+    "rawLogBytes": 4446948,
+    "rawLogSha256": "fce24040ccd5945c0bf7c65e943755e995a475fd4cf4cd46292b080a9c4f42b6"
+  },
+  "decisionTreeCrawl": {
+    "questionsReached": 78,
+    "totalQuestionsExpected": 78,
+    "generaReached": 75,
+    "totalGeneraExpected": 75,
+    "outcomesReached": 9,
+    "edgesTraversed": 173,
+    "edgeFailures": 0,
+    "answersWithoutKey": 0,
+    "aggQ3cReached": true,
+    "ammodiscusReached": true,
+    "glomospiraReached": true,
+    "aggQ2aCoiledTarget": "AGG_Q3C",
+    "aggQ2aUncoiledTarget": "AGG_Q3B",
+    "legacyAmbiguousTubularStatus": 409,
+    "legacyAmbiguousMatchingKeys": [
+      "AGG_Q2A.TUBULAR_UNCOILED",
+      "AGG_Q2A.TUBULAR_COILED"
+    ],
+    "questionIds": [
+      "AGG_Q1",
+      "AGG_Q2A",
+      "AGG_Q2B",
+      "AGG_Q3A",
+      "AGG_Q3B",
+      "AGG_Q3C",
+      "AGG_Q3D",
+      "AGG_Q3E",
+      "AGG_Q4A",
+      "AGG_Q4B",
+      "AGG_Q4C",
+      "AGG_Q4D",
+      "AGG_Q4E",
+      "AGG_Q4F",
+      "AGG_Q4G",
+      "AGG_Q4H",
+      "AGG_Q4I",
+      "AGG_Q4J",
+      "AGG_Q4K",
+      "AGG_Q5A",
+      "AGG_Q5B",
+      "AGG_Q5C",
+      "AGG_Q5D",
+      "AGG_Q5E",
+      "AGG_Q5F",
+      "AGG_Q6A",
+      "AGG_Q6B",
+      "AGG_Q6C",
+      "AGG_Q7A",
+      "HYA_Q1",
+      "HYA_Q2A",
+      "HYA_Q2B",
+      "HYA_Q2C",
+      "HYA_Q3A",
+      "HYA_Q3B",
+      "HYA_Q3BT",
+      "HYA_Q3C",
+      "HYA_Q3CS",
+      "HYA_Q4BT",
+      "HYA_Q4C",
+      "HYA_Q4CS",
+      "HYA_Q5A",
+      "HYA_Q5BT",
+      "HYA_Q5C",
+      "HYA_Q5CS",
+      "HYA_Q6A",
+      "HYA_Q6B",
+      "HYA_Q6BT",
+      "HYA_Q6CS",
+      "HYA_Q7A",
+      "HYA_Q7B",
+      "HYA_Q7CS",
+      "HYA_Q8A",
+      "HYA_Q8CS",
+      "HYA_Q8INV",
+      "PORC_Q1",
+      "PORC_Q1U",
+      "PORC_Q2",
+      "PORC_Q3",
+      "PORC_Q3A",
+      "PORC_Q3A1",
+      "PORC_Q3B",
+      "PORC_Q3C",
+      "PORC_Q3F",
+      "PORC_Q3F1",
+      "PORC_Q3F2",
+      "PORC_Q4",
+      "PORC_Q4A",
+      "PORC_Q4A2",
+      "PORC_Q4A3",
+      "PORC_Q4B",
+      "PORC_Q4B1",
+      "PORC_Q4B2",
+      "PORC_Q4B2A",
+      "PORC_Q4B2B",
+      "PORC_Q4B3",
+      "PORC_Q4B4",
+      "PORC_Q4BF"
+    ],
+    "generaReachedList": [
+      "Alveolina",
+      "Ammobaculites",
+      "Ammodiscus",
+      "Articulina",
+      "Assilina",
+      "Asterocyclina",
+      "Barattolites",
+      "Bathysiphon",
+      "Borelis",
+      "Caudammina",
+      "Chordoperculinoides",
+      "Clavulina",
+      "Cornuspira",
+      "Coscinospira",
+      "Coskinolina",
+      "Cuvillierina",
+      "Daviesina",
+      "Dendritina",
+      "Dictyoconus",
+      "Discocyclina",
+      "Dorothia",
+      "Fabularia",
+      "Gaudryina",
+      "Glomalveolina",
+      "Glomospira",
+      "Granorotalia",
+      "Haplophragmoides",
+      "Hauerina",
+      "Heterostegina",
+      "Hormosina",
+      "Idalina",
+      "Karrerulina",
+      "Kathina",
+      "Lacazina",
+      "Lacazinella",
+      "Laffitteina",
+      "Lenticulina",
+      "Lockhartia",
+      "Miliola",
+      "Miliolinella",
+      "Miscellanea",
+      "Nemkovella",
+      "Nubecularia",
+      "Nummulites",
+      "Nummulitoides",
+      "Operculina",
+      "Orbitoclypeus",
+      "Ornatorotalia",
+      "Palaeonummulites",
+      "Pararotalia",
+      "Peneroplis",
+      "Periloculina",
+      "Planocamerinoides",
+      "Psammosphaera",
+      "Pseudolacazina",
+      "Pyrgo",
+      "Pyrgoina",
+      "Quinqueloculina",
+      "Ranikothalia",
+      "Recurvoides",
+      "Reophax",
+      "Reticulophragmium",
+      "Rhabdammina",
+      "Rhizammina",
+      "Rotalia",
+      "Rzehakina",
+      "Saccammina",
+      "Sigmoilina",
+      "Spiroclypeus",
+      "Spirolina",
+      "Spiroplectammina",
+      "Textularia",
+      "Triloculina",
+      "Trochammina",
+      "Vertebralina"
+    ]
+  },
+  "neutralStates": {
+    "nodesTested": 79,
+    "totalRequestsPassed": 158,
+    "failures": [],
+    "states": [
+      "NOT_OBSERVABLE",
+      "UNCERTAIN"
+    ]
+  },
+  "scoreValidation": {
+    "N06": {
+      "status": 200,
+      "active": 75,
+      "excluded": 0
+    },
+    "N07": {
+      "status": 400,
+      "field": "CHR_999"
+    },
+    "N08": {
+      "status": 400,
+      "field": "CHR_01"
+    },
+    "N09": {
+      "status": 400,
+      "field": "CHR_01"
+    },
+    "N10": {
+      "status": 400,
+      "field": "observations"
+    },
+    "N11": {
+      "status": 400,
+      "field": "module"
+    },
+    "N12": {
+      "status": 400,
+      "field": "CHR_11"
+    },
+    "N13": {
+      "status": 200,
+      "outcome": "NO_MATCH_WITHIN_CORE_TAXA"
+    },
+    "N14": {
+      "forms": [
+        {
+          "status": 200,
+          "module": null,
+          "active": 75,
+          "excluded": 0
+        },
+        {
+          "status": 200,
+          "module": null,
+          "active": 75,
+          "excluded": 0
+        }
+      ]
+    },
+    "N15": {
+      "status": 400,
+      "contentType": "application/json; charset=utf-8"
+    }
+  },
+  "probeA2": {
+    "total": 75,
+    "exactMatches": 75,
+    "mismatches": [],
+    "comparison": "SHA-256 of key-sorted compactScoreSignature (as in eval/crawl_v33_api.cjs) of each live response equals that of the offline v33 oracle (api/src/services/scoring.js on the 00be0a7 master files)",
+    "idealProfile_rankedFirstAlone": 64,
+    "idealProfile_withinTop3": 75,
+    "idealProfile_selfExcluded": 0,
+    "perGenus": [
+      {
+        "genus": "Ammodiscus",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "ebee83555a7906fcc46e9c95984a537c00a18a03aa4544449a9261c62a27cc6c"
+      },
+      {
+        "genus": "Glomospira",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "dfb8e09fe84286af282b101e59d2244587953ae3c177142d78cc695afd9ff6a4"
+      },
+      {
+        "genus": "Saccammina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "92c02c2fcba5a0d68b6b55629c9f855d0b405a809efc84765a2cdac6227b0f87"
+      },
+      {
+        "genus": "Psammosphaera",
+        "module": "AGGLUTINATED",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "8e00e9a8ade6460a286fe62b571d3fb7f374f8ac0decd2f753c1a33d6a5b723e"
+      },
+      {
+        "genus": "Bathysiphon",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "d684ad6e70cd37668053ff5e901d86a6d5cbfab56c4e75b9f757e5d7b9f6b5f2"
+      },
+      {
+        "genus": "Rhabdammina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "86fd679b4907c0c89e32c5e8bfb88b4ad90ed3506661ec6330398b7f1acf27db"
+      },
+      {
+        "genus": "Rhizammina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "8d7f085fa7ef43d8045fa47c953f2ef0469c25cab1f4bab280ea89155d883fe2"
+      },
+      {
+        "genus": "Reophax",
+        "module": "AGGLUTINATED",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "95402609959d5257d8c420613edfb9daba35dbbda34309323865cd39d8b79d99"
+      },
+      {
+        "genus": "Hormosina",
+        "module": "AGGLUTINATED",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "95402609959d5257d8c420613edfb9daba35dbbda34309323865cd39d8b79d99"
+      },
+      {
+        "genus": "Caudammina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "5564432e32d202d320e48c211591935f28b3bd9e558b6ff690d08f44185b36b6"
+      },
+      {
+        "genus": "Haplophragmoides",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "854ba2d12b5bc130216624d72c8d999b4bf3e3e4192c7bf57185e869d0e10a34"
+      },
+      {
+        "genus": "Recurvoides",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "b515eca42570c7f69e6f423984ab22b9fbccfb222cbf8c992a600c70c336d110"
+      },
+      {
+        "genus": "Ammobaculites",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "896b4c31538512b2b35a574b9d5558bcf36c5f5f5fab3d00ef58e47164778e7e"
+      },
+      {
+        "genus": "Reticulophragmium",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "551ee9832bc189c32ff7fd5b388419cd218f0c0ffcee421286f9f477015ae6bb"
+      },
+      {
+        "genus": "Trochammina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "fbe4d118f85a23b02dc1718fe3c344c96069cdd5bf368407d38f31957013d271"
+      },
+      {
+        "genus": "Rzehakina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "7043d08e0c5a62a38fae7eaf197eec88980538c9b952228292f5f98cc32584e2"
+      },
+      {
+        "genus": "Textularia",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "1e41cdc2c18fd4cdd5829687ed681cace120417ab87100599dc3f67b23cf5cde"
+      },
+      {
+        "genus": "Spiroplectammina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "74855484806cb87c60bfa0b8a98028ef4795cc1854f2571f802104af589a071a"
+      },
+      {
+        "genus": "Gaudryina",
+        "module": "AGGLUTINATED",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "49d6af72c10973587de6e6db37c576dddd2d3e588abd9689dcf737c1fb97cd94"
+      },
+      {
+        "genus": "Dorothia",
+        "module": "AGGLUTINATED",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "75a08f30085645d63735bdd0ae5665168004b9d8f705820aa2fb383a1aa3595e"
+      },
+      {
+        "genus": "Clavulina",
+        "module": "AGGLUTINATED",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "49d6af72c10973587de6e6db37c576dddd2d3e588abd9689dcf737c1fb97cd94"
+      },
+      {
+        "genus": "Karrerulina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "e32181ce3fbfc94d1e22b0d6a04aa6c7fa70b7628bba9681ce1a82ee029a9e8e"
+      },
+      {
+        "genus": "Coskinolina",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "7c49eca0c2bd14ba8a6b5079f28a9b09a4bcb5dd5744fb7305ac070ba645636f"
+      },
+      {
+        "genus": "Dictyoconus",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "ca5311e7e50f948d3ec9d4b91ad94248b2084eaa5c72ba86ffb2a01701301cfc"
+      },
+      {
+        "genus": "Barattolites",
+        "module": "AGGLUTINATED",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "1be1e3431e163fc5589d70b42ceec3f0edba261df3a9077a4dd56eb2d5c144fa"
+      },
+      {
+        "genus": "Alveolina",
+        "module": "PORCELANEOUS",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "77fa6d12b55570092ade005e3d416e06bffc956faaa5a7790e276e6363a97a55"
+      },
+      {
+        "genus": "Glomalveolina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "755bc4f5fe2965bbcd37c27729bba1e0b4b493cb2217eb0ba3b0877c850723a4"
+      },
+      {
+        "genus": "Borelis",
+        "module": "PORCELANEOUS",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "94cded4ce115932826a800e2ec4a3b8234060e6738f28d325dac30b84f9358f9"
+      },
+      {
+        "genus": "Quinqueloculina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "f308284f67903f10d0206f5fc06aaade05f9636de2d0b4a8f39d4fba2aab5166"
+      },
+      {
+        "genus": "Hauerina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "6c87a2123aaaa38a85b06ddde34d263d4747bdb62a8c85d491e54042a52ff4d5"
+      },
+      {
+        "genus": "Articulina",
+        "module": "PORCELANEOUS",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "5ac5d83de805382afa170e1765b9f342b0e270b3c1a134b5bf5c0100ace7ab46"
+      },
+      {
+        "genus": "Triloculina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "a3197eb8a2b9d087bfe53131b4a913681cdb7d501399361fbb9c53105efe261f"
+      },
+      {
+        "genus": "Miliolinella",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "ea9b2e2919d23fc16f797f8cb4c2147c4b4524ff68c13f38df68157bf509215b"
+      },
+      {
+        "genus": "Pyrgo",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "8b0880541a79a4874be4cb79186eb8eb961f771d4e814ac14c020f8f5a421a0e"
+      },
+      {
+        "genus": "Pyrgoina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "6c290b09b6fe0c6339a9c30288f270e0fbfcf8d771a8625405ff4de15faefaca"
+      },
+      {
+        "genus": "Sigmoilina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "4f819c01e258fef72833d2e2b10350b111ebd9c0a73c670495bb374b16f25ea2"
+      },
+      {
+        "genus": "Peneroplis",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "f456ca188244210859df83ba82266be856bbb11a231167a7f1a6bd87001c83b7"
+      },
+      {
+        "genus": "Spirolina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "8ccbce943d982405bb1f0fdf4be9ab87c3a8aada248d9a5dae9a772911b73a2e"
+      },
+      {
+        "genus": "Coscinospira",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "8e69d302870c495c72ca76ec1347de66e0c412e42300aa0bf6920f69cc2315d3"
+      },
+      {
+        "genus": "Dendritina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "77026e6b6a45f1027f79c80825d0564863438a2dc4efd256ea13f4c9d89f3505"
+      },
+      {
+        "genus": "Vertebralina",
+        "module": "PORCELANEOUS",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "5ac5d83de805382afa170e1765b9f342b0e270b3c1a134b5bf5c0100ace7ab46"
+      },
+      {
+        "genus": "Cornuspira",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "68c6f045e6a0f0293575dd73f58a1b5399557da6082c476a1dd63eb0c59cae3e"
+      },
+      {
+        "genus": "Nubecularia",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "8f4ee504914fc11815e2af590bf15066f982b0ddb4937c201be02ea468dbfa41"
+      },
+      {
+        "genus": "Fabularia",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "0c7a5c6095a32565f467afc9c0db51678eaf29402266f508f62077ee8f909933"
+      },
+      {
+        "genus": "Lacazina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "4e5f99308af6503ec6a607648dc9fbf1f8ea11cc410e5d1a23aeccbbd3bc754e"
+      },
+      {
+        "genus": "Pseudolacazina",
+        "module": "PORCELANEOUS",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "64a1deab5857cd786cb773540bed3f1f6ada57bddf37ca06f599993099f89fd9"
+      },
+      {
+        "genus": "Lacazinella",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "567192002036c30955053eaedb051c82567fef7354417dcb313e0a223b1c8006"
+      },
+      {
+        "genus": "Periloculina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "c7a2b62eae1619f09f6eff20aa480a933d546d8489d4864bd10b8471433c2936"
+      },
+      {
+        "genus": "Idalina",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "10c66648643e23f9074a3bde9ce5be7e90cfb561d7b7da0042b54bc63d1d0103"
+      },
+      {
+        "genus": "Miliola",
+        "module": "PORCELANEOUS",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "3752e0e1b800d6538aa7b4d6f3a42d892232cb9612e032b06dbd3db09e560050"
+      },
+      {
+        "genus": "Nummulites",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "bda0352c14280e6969410538c95ac71a2c641ed514d12451019d4b89327b95c6"
+      },
+      {
+        "genus": "Assilina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "dc241d9d7546a4074e105ce31f2f433691e92236be940ecb4bc196dacc0eee81"
+      },
+      {
+        "genus": "Operculina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "b2f7c62ff3d6b7ccf422a003192736416747e28eb69f0b26a5df94bea392ab18"
+      },
+      {
+        "genus": "Ranikothalia",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "c14b7a3434e8b8796f8a0bbab858a545bb62cd54816ab2a65d325be12845c230"
+      },
+      {
+        "genus": "Heterostegina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "4c8658a9069004151fab80a0ff9e9d4520d3dff6e99823132864002cd156a7b6"
+      },
+      {
+        "genus": "Spiroclypeus",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "4a811c7718669321b87f34529e73c7df48595ac0acd33afb05ee8cbb9bb293e1"
+      },
+      {
+        "genus": "Lockhartia",
+        "module": "HYALINE",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "780bbf009e5c02c82615704662dee7654a04db0879f59d88e83710d6601685fb"
+      },
+      {
+        "genus": "Kathina",
+        "module": "HYALINE",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "345e688a5f753bb6c04ae6a7799e5411d5ae7261515e27683c89012e8334ce5e"
+      },
+      {
+        "genus": "Daviesina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "03b941df148779581e9dae672fae451b114fd0d573a2c2cac0ce38e2b06cf7cb"
+      },
+      {
+        "genus": "Miscellanea",
+        "module": "HYALINE",
+        "status": "INDETERMINATE",
+        "sigSha256_live_equals_oracle": "4d2cc467f7a3a5f911218bb755bbedf2aa67cd2808e450f77a1d4bfe02df7044"
+      },
+      {
+        "genus": "Laffitteina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "bb55197a0585d94ab65e6d936093d2ff128b7933be4121e910a594a890959ab6"
+      },
+      {
+        "genus": "Rotalia",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "f3cd4830fa64fba12c9c400284d48f94f5df71921219ce0e1c1ddb4e6472a578"
+      },
+      {
+        "genus": "Pararotalia",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "52a6b09b77809f34de509a0953b5212d1fb255f196fad73e8f72f5108098f18c"
+      },
+      {
+        "genus": "Cuvillierina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "e1833d3b49952ce9ccbca36765be98411ae9597fb65f783fd2a3a528181dd8eb"
+      },
+      {
+        "genus": "Ornatorotalia",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "2e7cadcd848dba5fd5873a1e85767230fffa2e3e74b2d118e0f7e519693cce5d"
+      },
+      {
+        "genus": "Granorotalia",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "325e52dde6a9b4eebc1c96a21995914749e4590f4af9297e7448cd6875d52ac6"
+      },
+      {
+        "genus": "Asterocyclina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "49330823a7ef63072866eb094520f53500727316a4a5c0f86201cfae9c4f686a"
+      },
+      {
+        "genus": "Discocyclina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "14cc365dabfbf9f6bcd186831cbfc2dd4f58c73031cb9cb1a1213cb32e05623b"
+      },
+      {
+        "genus": "Orbitoclypeus",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "a73affb667f78fbca6b3441d43949758b3e98421597785ee85f9108f24a73d31"
+      },
+      {
+        "genus": "Nemkovella",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "25907246a323259bbfbabeff085d398dd30144111712b686a589db9d039d23ce"
+      },
+      {
+        "genus": "Lenticulina",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "c55d7b4988a4e5083f41983a913f0bb5cd17b944f80b1fe1ce52ba6c2014090f"
+      },
+      {
+        "genus": "Palaeonummulites",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "762c5e3b4c1c9ee98846078fa1f836a74001aed704ac87d3ff2367d98f4760b1"
+      },
+      {
+        "genus": "Nummulitoides",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "ced90f5a009f579fc122740ed76d5b468d9e5bd36e7a5f2b07c6f72b5d863e4a"
+      },
+      {
+        "genus": "Planocamerinoides",
+        "module": "HYALINE",
+        "status": "CANDIDATE_GENUS",
+        "sigSha256_live_equals_oracle": "de195a1f971d25bb4c678f04e5550aac76bf8d0d8278a1ac179bbc1ece620592"
+      },
+      {
+        "genus": "Chordoperculinoides",
+        "module": "HYALINE",
+        "status": "CONFIRMED_GENUS",
+        "sigSha256_live_equals_oracle": "ceaa5dd6d7da9a4a7cd9d9b33821810ff2ea9aa2e862f6f28a1b97fee8ffcba8"
+      }
+    ]
+  },
+  "repeatedRequests": {
+    "request": "POST /api/diagnose/score, Table XI scenario A",
+    "n": 70,
+    "distinctResponseBodies": 1,
+    "medianMs": 752,
+    "minMs": 598,
+    "maxMs": 1006,
+    "timingNote": "wall-clock fetch time measured in the browser (client in Türkiye, Render-hosted API)",
+    "scenarioA": {
+      "status": "CONFIRMED_GENUS",
+      "top": "Ammodiscus",
+      "score": 19,
+      "runnerUp": [
+        "Rhizammina",
+        7
+      ],
+      "excluded": 18
+    }
+  },
+  "wormsViaLiveService": {
+    "endpoint": "GET /api/taxa/profile",
+    "total": 75,
+    "accepted": 70,
+    "unaccepted": 3,
+    "noRecord": 2,
+    "noRecordGenera": [
+      "Pyrgoina",
+      "Chordoperculinoides"
+    ],
+    "availabilityFlag_note": "Pyrgoina returns availability.worms='not_found'; Chordoperculinoides returns taxonomy=null with availability.worms='live'",
+    "rows_equal_offline_eval_results_v33_worms_verification": true,
+    "rows": [
+      {
+        "genus": "Ammodiscus",
+        "status": "accepted",
+        "aphiaId": 112290,
+        "validName": "Ammodiscus",
+        "validAphiaId": 112290
+      },
+      {
+        "genus": "Glomospira",
+        "status": "accepted",
+        "aphiaId": 112292,
+        "validName": "Glomospira",
+        "validAphiaId": 112292
+      },
+      {
+        "genus": "Saccammina",
+        "status": "accepted",
+        "aphiaId": 112373,
+        "validName": "Saccammina",
+        "validAphiaId": 112373
+      },
+      {
+        "genus": "Psammosphaera",
+        "status": "accepted",
+        "aphiaId": 112369,
+        "validName": "Psammosphaera",
+        "validAphiaId": 112369
+      },
+      {
+        "genus": "Bathysiphon",
+        "status": "accepted",
+        "aphiaId": 112300,
+        "validName": "Bathysiphon",
+        "validAphiaId": 112300
+      },
+      {
+        "genus": "Rhabdammina",
+        "status": "accepted",
+        "aphiaId": 112315,
+        "validName": "Rhabdammina",
+        "validAphiaId": 112315
+      },
+      {
+        "genus": "Rhizammina",
+        "status": "accepted",
+        "aphiaId": 112316,
+        "validName": "Rhizammina",
+        "validAphiaId": 112316
+      },
+      {
+        "genus": "Reophax",
+        "status": "accepted",
+        "aphiaId": 112341,
+        "validName": "Reophax",
+        "validAphiaId": 112341
+      },
+      {
+        "genus": "Hormosina",
+        "status": "accepted",
+        "aphiaId": 112336,
+        "validName": "Hormosina",
+        "validAphiaId": 112336
+      },
+      {
+        "genus": "Caudammina",
+        "status": "accepted",
+        "aphiaId": 737492,
+        "validName": "Caudammina",
+        "validAphiaId": 737492
+      },
+      {
+        "genus": "Haplophragmoides",
+        "status": "accepted",
+        "aphiaId": 112330,
+        "validName": "Haplophragmoides",
+        "validAphiaId": 112330
+      },
+      {
+        "genus": "Recurvoides",
+        "status": "accepted",
+        "aphiaId": 112352,
+        "validName": "Recurvoides",
+        "validAphiaId": 112352
+      },
+      {
+        "genus": "Ammobaculites",
+        "status": "accepted",
+        "aphiaId": 112345,
+        "validName": "Ammobaculites",
+        "validAphiaId": 112345
+      },
+      {
+        "genus": "Reticulophragmium",
+        "status": "accepted",
+        "aphiaId": 415924,
+        "validName": "Reticulophragmium",
+        "validAphiaId": 415924
+      },
+      {
+        "genus": "Trochammina",
+        "status": "accepted",
+        "aphiaId": 112412,
+        "validName": "Trochammina",
+        "validAphiaId": 112412
+      },
+      {
+        "genus": "Rzehakina",
+        "status": "accepted",
+        "aphiaId": 520863,
+        "validName": "Rzehakina",
+        "validAphiaId": 520863
+      },
+      {
+        "genus": "Textularia",
+        "status": "accepted",
+        "aphiaId": 112394,
+        "validName": "Textularia",
+        "validAphiaId": 112394
+      },
+      {
+        "genus": "Spiroplectammina",
+        "status": "accepted",
+        "aphiaId": 112385,
+        "validName": "Spiroplectammina",
+        "validAphiaId": 112385
+      },
+      {
+        "genus": "Gaudryina",
+        "status": "accepted",
+        "aphiaId": 112417,
+        "validName": "Gaudryina",
+        "validAphiaId": 112417
+      },
+      {
+        "genus": "Dorothia",
+        "status": "accepted",
+        "aphiaId": 112416,
+        "validName": "Dorothia",
+        "validAphiaId": 112416
+      },
+      {
+        "genus": "Clavulina",
+        "status": "accepted",
+        "aphiaId": 409586,
+        "validName": "Clavulina",
+        "validAphiaId": 409586
+      },
+      {
+        "genus": "Karrerulina",
+        "status": "accepted",
+        "aphiaId": 254343,
+        "validName": "Karrerulina",
+        "validAphiaId": 254343
+      },
+      {
+        "genus": "Coskinolina",
+        "status": "accepted",
+        "aphiaId": 739342,
+        "validName": "Coskinolina",
+        "validAphiaId": 739342
+      },
+      {
+        "genus": "Dictyoconus",
+        "status": "accepted",
+        "aphiaId": 739357,
+        "validName": "Dictyoconus",
+        "validAphiaId": 739357
+      },
+      {
+        "genus": "Barattolites",
+        "status": "accepted",
+        "aphiaId": 1047239,
+        "validName": "Barattolites",
+        "validAphiaId": 1047239
+      },
+      {
+        "genus": "Alveolina",
+        "status": "accepted",
+        "aphiaId": 520745,
+        "validName": "Alveolina",
+        "validAphiaId": 520745
+      },
+      {
+        "genus": "Glomalveolina",
+        "status": "accepted",
+        "aphiaId": 721285,
+        "validName": "Glomalveolina",
+        "validAphiaId": 721285
+      },
+      {
+        "genus": "Borelis",
+        "status": "accepted",
+        "aphiaId": 415125,
+        "validName": "Borelis",
+        "validAphiaId": 415125
+      },
+      {
+        "genus": "Quinqueloculina",
+        "status": "accepted",
+        "aphiaId": 112040,
+        "validName": "Quinqueloculina",
+        "validAphiaId": 112040
+      },
+      {
+        "genus": "Hauerina",
+        "status": "accepted",
+        "aphiaId": 112017,
+        "validName": "Hauerina",
+        "validAphiaId": 112017
+      },
+      {
+        "genus": "Articulina",
+        "status": "accepted",
+        "aphiaId": 112012,
+        "validName": "Articulina",
+        "validAphiaId": 112012
+      },
+      {
+        "genus": "Triloculina",
+        "status": "accepted",
+        "aphiaId": 112047,
+        "validName": "Triloculina",
+        "validAphiaId": 112047
+      },
+      {
+        "genus": "Miliolinella",
+        "status": "accepted",
+        "aphiaId": 112028,
+        "validName": "Miliolinella",
+        "validAphiaId": 112028
+      },
+      {
+        "genus": "Pyrgo",
+        "status": "accepted",
+        "aphiaId": 112037,
+        "validName": "Pyrgo",
+        "validAphiaId": 112037
+      },
+      {
+        "genus": "Pyrgoina",
+        "status": null,
+        "aphiaId": null,
+        "validName": null,
+        "validAphiaId": null
+      },
+      {
+        "genus": "Sigmoilina",
+        "status": "accepted",
+        "aphiaId": 112042,
+        "validName": "Sigmoilina",
+        "validAphiaId": 112042
+      },
+      {
+        "genus": "Peneroplis",
+        "status": "accepted",
+        "aphiaId": 112066,
+        "validName": "Peneroplis",
+        "validAphiaId": 112066
+      },
+      {
+        "genus": "Spirolina",
+        "status": "accepted",
+        "aphiaId": 112067,
+        "validName": "Spirolina",
+        "validAphiaId": 112067
+      },
+      {
+        "genus": "Coscinospira",
+        "status": "accepted",
+        "aphiaId": 112063,
+        "validName": "Coscinospira",
+        "validAphiaId": 112063
+      },
+      {
+        "genus": "Dendritina",
+        "status": "accepted",
+        "aphiaId": 503190,
+        "validName": "Dendritina",
+        "validAphiaId": 503190
+      },
+      {
+        "genus": "Vertebralina",
+        "status": "accepted",
+        "aphiaId": 112056,
+        "validName": "Vertebralina",
+        "validAphiaId": 112056
+      },
+      {
+        "genus": "Cornuspira",
+        "status": "accepted",
+        "aphiaId": 112006,
+        "validName": "Cornuspira",
+        "validAphiaId": 112006
+      },
+      {
+        "genus": "Nubecularia",
+        "status": "accepted",
+        "aphiaId": 112053,
+        "validName": "Nubecularia",
+        "validAphiaId": 112053
+      },
+      {
+        "genus": "Fabularia",
+        "status": "accepted",
+        "aphiaId": 520923,
+        "validName": "Fabularia",
+        "validAphiaId": 520923
+      },
+      {
+        "genus": "Lacazina",
+        "status": "accepted",
+        "aphiaId": 528000,
+        "validName": "Lacazina",
+        "validAphiaId": 528000
+      },
+      {
+        "genus": "Pseudolacazina",
+        "status": "accepted",
+        "aphiaId": 721267,
+        "validName": "Pseudolacazina",
+        "validAphiaId": 721267
+      },
+      {
+        "genus": "Lacazinella",
+        "status": "accepted",
+        "aphiaId": 721264,
+        "validName": "Lacazinella",
+        "validAphiaId": 721264
+      },
+      {
+        "genus": "Periloculina",
+        "status": "accepted",
+        "aphiaId": 721265,
+        "validName": "Periloculina",
+        "validAphiaId": 721265
+      },
+      {
+        "genus": "Idalina",
+        "status": "accepted",
+        "aphiaId": 520932,
+        "validName": "Idalina",
+        "validAphiaId": 520932
+      },
+      {
+        "genus": "Miliola",
+        "status": "accepted",
+        "aphiaId": 479022,
+        "validName": "Miliola",
+        "validAphiaId": 479022
+      },
+      {
+        "genus": "Nummulites",
+        "status": "accepted",
+        "aphiaId": 520941,
+        "validName": "Nummulites",
+        "validAphiaId": 520941
+      },
+      {
+        "genus": "Assilina",
+        "status": "accepted",
+        "aphiaId": 490091,
+        "validName": "Assilina",
+        "validAphiaId": 490091
+      },
+      {
+        "genus": "Operculina",
+        "status": "accepted",
+        "aphiaId": 206747,
+        "validName": "Operculina",
+        "validAphiaId": 206747
+      },
+      {
+        "genus": "Ranikothalia",
+        "status": "accepted",
+        "aphiaId": 721537,
+        "validName": "Ranikothalia",
+        "validAphiaId": 721537
+      },
+      {
+        "genus": "Heterostegina",
+        "status": "accepted",
+        "aphiaId": 112238,
+        "validName": "Heterostegina",
+        "validAphiaId": 112238
+      },
+      {
+        "genus": "Spiroclypeus",
+        "status": "accepted",
+        "aphiaId": 721538,
+        "validName": "Spiroclypeus",
+        "validAphiaId": 721538
+      },
+      {
+        "genus": "Lockhartia",
+        "status": "accepted",
+        "aphiaId": 722394,
+        "validName": "Lockhartia",
+        "validAphiaId": 722394
+      },
+      {
+        "genus": "Kathina",
+        "status": "accepted",
+        "aphiaId": 722392,
+        "validName": "Kathina",
+        "validAphiaId": 722392
+      },
+      {
+        "genus": "Daviesina",
+        "status": "accepted",
+        "aphiaId": 722360,
+        "validName": "Daviesina",
+        "validAphiaId": 722360
+      },
+      {
+        "genus": "Miscellanea",
+        "status": "accepted",
+        "aphiaId": 722421,
+        "validName": "Miscellanea",
+        "validAphiaId": 722421
+      },
+      {
+        "genus": "Laffitteina",
+        "status": "accepted",
+        "aphiaId": 722393,
+        "validName": "Laffitteina",
+        "validAphiaId": 722393
+      },
+      {
+        "genus": "Rotalia",
+        "status": "accepted",
+        "aphiaId": 112079,
+        "validName": "Rotalia",
+        "validAphiaId": 112079
+      },
+      {
+        "genus": "Pararotalia",
+        "status": "accepted",
+        "aphiaId": 484716,
+        "validName": "Pararotalia",
+        "validAphiaId": 484716
+      },
+      {
+        "genus": "Cuvillierina",
+        "status": "accepted",
+        "aphiaId": 722380,
+        "validName": "Cuvillierina",
+        "validAphiaId": 722380
+      },
+      {
+        "genus": "Ornatorotalia",
+        "status": "accepted",
+        "aphiaId": 1065803,
+        "validName": "Ornatorotalia",
+        "validAphiaId": 1065803
+      },
+      {
+        "genus": "Granorotalia",
+        "status": "accepted",
+        "aphiaId": 1065796,
+        "validName": "Granorotalia",
+        "validAphiaId": 1065796
+      },
+      {
+        "genus": "Asterocyclina",
+        "status": "accepted",
+        "aphiaId": 722422,
+        "validName": "Asterocyclina",
+        "validAphiaId": 722422
+      },
+      {
+        "genus": "Discocyclina",
+        "status": "accepted",
+        "aphiaId": 526473,
+        "validName": "Discocyclina",
+        "validAphiaId": 526473
+      },
+      {
+        "genus": "Orbitoclypeus",
+        "status": "accepted",
+        "aphiaId": 721541,
+        "validName": "Orbitoclypeus",
+        "validAphiaId": 721541
+      },
+      {
+        "genus": "Nemkovella",
+        "status": "accepted",
+        "aphiaId": 1042214,
+        "validName": "Nemkovella",
+        "validAphiaId": 1042214
+      },
+      {
+        "genus": "Lenticulina",
+        "status": "accepted",
+        "aphiaId": 112284,
+        "validName": "Lenticulina",
+        "validAphiaId": 112284
+      },
+      {
+        "genus": "Palaeonummulites",
+        "status": "unaccepted",
+        "aphiaId": 848829,
+        "validName": "Nummulites",
+        "validAphiaId": 520941
+      },
+      {
+        "genus": "Nummulitoides",
+        "status": "unaccepted",
+        "aphiaId": 932109,
+        "validName": "Ranikothalia",
+        "validAphiaId": 721537
+      },
+      {
+        "genus": "Planocamerinoides",
+        "status": "unaccepted",
+        "aphiaId": 848836,
+        "validName": "Nummulites",
+        "validAphiaId": 520941
+      },
+      {
+        "genus": "Chordoperculinoides",
+        "status": null,
+        "aphiaId": null,
+        "validName": null,
+        "validAphiaId": null
+      }
+    ],
+    "rhabdammina": {
+      "aphiaId": 112315,
+      "status": "accepted",
+      "order": "Astrorhizida",
+      "family": "Rhabdamminidae"
+    },
+    "idalina": {
+      "aphiaId": 520932,
+      "status": "accepted",
+      "order": "Miliolida",
+      "family": "Hauerinidae"
+    }
+  }
+}

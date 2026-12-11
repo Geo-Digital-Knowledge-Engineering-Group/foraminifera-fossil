@@ -1,0 +1,19 @@
+* text=auto eol=lf
+client/src/assets/scs/revision_v28/results/after_consistency_log.txt -text
+client/src/assets/scs/revision_v28/results/ontology_generation_log.txt -text
+client/src/assets/scs/revision_v32/raw_reports/isolated_graph_import.txt -text
+client/src/assets/scs/revision_v33/raw_reports/isolated_graph_import.txt -text
+eval/results/revision/after_consistency_log.txt -text
+eval/results/revision/ontology_generation_log.txt -text
+eval/results/v32/isolated_graph_import.txt -text
+eval/results/v33/isolated_graph_import.txt -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.zip binary
+client/src/assets/tests/Foraminifer_Supplementary_Material_S9.docx text eol=lf
+client/src/assets/tests/Foraminifer_Supplementary_Material_S9.pdf text eol=lf
+client/src/assets/tests/IMG_001.png text eol=lf

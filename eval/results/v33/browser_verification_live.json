@@ -1,0 +1,25 @@
+{
+  "captureMode": "live",
+  "capturedAt": "2026-12-11T17:02:32.127Z",
+  "releaseTag": "v33",
+  "dataSha256": "2263a8a6b158c097cf34f5a27b492013619efd485d2b0da422c704991512c999",
+  "footerVersionText": "GeoKnow v33 · 2263a8a6",
+  "passed": true,
+  "panelsCaptured": [
+    "Figure_3a_Rhabdammina_Wizard.png",
+    "Figure_3b_Rhabdammina_WoRMS.png",
+    "Figure_3c_ScenarioA_Ranking.png",
+    "Figure_3d_ScenarioA_Exclusions.png"
+  ],
+  "rhabdamminaBreadcrumbValid": true,
+  "rhabdamminaWormsAphiaId": 112315,
+  "scenarioAIdentification": "Ammodiscus",
+  "scenarioAScore": 19,
+  "scenarioAExcludedCount": 18,
+  "characterRows": 21,
+  "sectionWarningRendered": true,
+  "sectionWarningChangesRanking": false,
+  "pageErrors": [],
+  "deviceScaleFactor": 2,
+  "productionModified": false
+}

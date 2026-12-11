@@ -1,0 +1,91 @@
+{
+  "width_px": 3105,
+  "height_px": 2995,
+  "dpi": 450,
+  "width_in": 6.9,
+  "height_in": 6.656,
+  "uniform_scale": 0.5639792899408284,
+  "panels": {
+    "a": {
+      "source": "Figure_3a_Rhabdammina_Wizard.png",
+      "source_sha256": "3b81e83bfa865c56e27ae7d96c9e92d52d1ffa410ed8cc5805d9b5f3fd8d11e7",
+      "source_size": [
+        2704,
+        3870
+      ],
+      "main_crop_px": [
+        0,
+        0,
+        2704,
+        2120
+      ],
+      "footer_crop_px": [
+        1876,
+        3770,
+        2224,
+        3834
+      ]
+    },
+    "b": {
+      "source": "Figure_3b_Rhabdammina_WoRMS.png",
+      "source_sha256": "f8fbfea53f6c93347f1d8ac0cfd60d26526ee731a077e32f21171d35f517f850",
+      "source_size": [
+        2704,
+        2484
+      ],
+      "main_crop_px": [
+        660,
+        0,
+        2640,
+        1390
+      ],
+      "footer_crop_px": [
+        1876,
+        2384,
+        2224,
+        2448
+      ]
+    },
+    "c": {
+      "source": "Figure_3c_ScenarioA_Ranking.png",
+      "source_sha256": "c24483038bcbd015c6d7d89d0192f852351fd499d0486436407b3c2640a54188",
+      "source_size": [
+        2704,
+        4984
+      ],
+      "main_crop_px": [
+        0,
+        0,
+        2704,
+        2620
+      ],
+      "footer_crop_px": [
+        1876,
+        4884,
+        2224,
+        4948
+      ]
+    },
+    "d": {
+      "source": "Figure_3d_ScenarioA_Exclusions.png",
+      "source_sha256": "81db14422cf2f4b0f4a039ea3e9817bfff96928d84e20245440c7a39985cc5e6",
+      "source_size": [
+        2704,
+        2550
+      ],
+      "main_crop_px": [
+        1060,
+        0,
+        2430,
+        1570
+      ],
+      "footer_crop_px": [
+        1876,
+        2450,
+        2224,
+        2514
+      ]
+    }
+  },
+  "method": "rectangular crops of the unedited live screenshots and their own footer bar, uniform scaling (Lanczos), 2x2 arrangement; no pixel edits"
+}
