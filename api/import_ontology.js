@@ -205,15 +205,15 @@ async function step6_createGenera(session) {
   console.log("\n[6] Cinsler yukleniyor...");
   const stmts = [];
 
-  for (const g of allGenera) {
+  for (let idx = 0; idx < allGenera.length; idx++) {
+    const g = allGenera[idx];
     // Genus node
     const setProps = [];
     const params = { name: g.genus, module: g.module };
 
-    if (g.order) {
-      setProps.push("g.orderIndex = $orderIndex");
-      params.orderIndex = neo4j.int(g.order);
-    }
+    const orderVal = g.order != null ? g.order : idx + 1;
+    setProps.push("g.orderIndex = $orderIndex");
+    params.orderIndex = neo4j.int(orderVal);
     if (g.flag) {
       setProps.push("g.flag = $flag");
       params.flag = g.flag;

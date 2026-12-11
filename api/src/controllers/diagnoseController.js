@@ -136,7 +136,8 @@ exports.question = async (req, res) => {
       } else {
         const reachableResult = await session.run(
           `MATCH (q:Question {id: $nodeId})-[:ANSWER*1..10]->(g:Genus)
-           RETURN DISTINCT g.name AS name, g.module AS module
+           OPTIONAL MATCH (g)-[:BELONGS_TO]->(m:Module)
+           RETURN DISTINCT g.name AS name, COALESCE(g.module, m.name) AS module
            ORDER BY g.name`,
           { nodeId }
         );
@@ -381,23 +382,28 @@ exports.score = async (req, res) => {
       null;
 
     // Fetch all genera + their rules (with REFERS_TO character mappings)
+    // Ordered deterministically by (module, orderIndex, genus, ruleKey) so
+    // live Neo4j tie-breaking matches the offline master-JSON oracle exactly.
     const cypher = moduleName
       ? `MATCH (g:Genus)-[:BELONGS_TO]->(m:Module {name: $module})
          MATCH (g)-[hr:HAS_RULE]->(r:RuleItem)
          OPTIONAL MATCH (r)-[ref:REFERS_TO]->(c:Character)
-         RETURN g.name AS genus, m.name AS module,
+         RETURN g.name AS genus, m.name AS module, g.orderIndex AS orderIndex,
                 g.flag AS flag, g.taxonomicReviewRequired AS taxFlag,
                 hr.level AS level,
                 r.key AS ruleKey, r.text AS ruleText, r.matchMode AS matchMode,
-                collect({chrId: c.id, value: ref.suggestedValue, confidence: ref.confidence}) AS mappings`
+                collect({chrId: c.id, value: ref.suggestedValue, confidence: ref.confidence}) AS mappings
+         ORDER BY orderIndex, genus, ruleKey`
       : `MATCH (g:Genus)-[:BELONGS_TO]->(m:Module)
          MATCH (g)-[hr:HAS_RULE]->(r:RuleItem)
          OPTIONAL MATCH (r)-[ref:REFERS_TO]->(c:Character)
-         RETURN g.name AS genus, m.name AS module,
+         RETURN g.name AS genus, m.name AS module, g.orderIndex AS orderIndex,
                 g.flag AS flag, g.taxonomicReviewRequired AS taxFlag,
                 hr.level AS level,
                 r.key AS ruleKey, r.text AS ruleText, r.matchMode AS matchMode,
-                collect({chrId: c.id, value: ref.suggestedValue, confidence: ref.confidence}) AS mappings`;
+                collect({chrId: c.id, value: ref.suggestedValue, confidence: ref.confidence}) AS mappings
+         ORDER BY CASE module WHEN 'AGGLUTINATED' THEN 0 WHEN 'PORCELANEOUS' THEN 1 ELSE 2 END,
+                  orderIndex, genus, ruleKey`;
 
     const result = await session.run(cypher, moduleName ? { module: moduleName } : {});
 
